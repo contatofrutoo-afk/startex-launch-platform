@@ -20,6 +20,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           message_id: string
@@ -50,6 +51,7 @@ export type Database = {
           thread_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -91,6 +93,7 @@ export type Database = {
           thread_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           thread_id: string
@@ -121,6 +124,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -144,15 +148,16 @@ export type Database = {
       lesson_media: {
         Row: {
           lesson_id: string
-          materials: Json
+          materials: NonNullable<Json>
           source_type: string
           updated_at: string
           video_path: string | null
           youtube_url: string | null
         }
+        ComputedFields: never
         Insert: {
           lesson_id: string
-          materials?: Json
+          materials?: NonNullable<Json>
           source_type?: string
           updated_at?: string
           video_path?: string | null
@@ -160,7 +165,7 @@ export type Database = {
         }
         Update: {
           lesson_id?: string
-          materials?: Json
+          materials?: NonNullable<Json>
           source_type?: string
           updated_at?: string
           video_path?: string | null
@@ -184,6 +189,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           lesson_id: string
@@ -223,6 +229,7 @@ export type Database = {
           track_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -274,6 +281,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number | null
           created_at?: string
@@ -328,6 +336,7 @@ export type Database = {
           user_id: string
           webhook_secret: string
         }
+        ComputedFields: never
         Insert: {
           access_token?: string
           created_at?: string
@@ -386,6 +395,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           cover_url?: string | null
@@ -435,6 +445,7 @@ export type Database = {
           telefone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aceite_termos_em?: string | null
           avatar_url?: string
@@ -476,6 +487,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           cidade?: string
@@ -518,6 +530,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -555,6 +568,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acesso_manual?: boolean
           created_at?: string
@@ -593,6 +607,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cover_url?: string | null
           created_at?: string
@@ -624,6 +639,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -648,6 +664,7 @@ export type Database = {
           id: string | null
           nome: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: never
           cidade?: never
@@ -678,6 +695,7 @@ export type Database = {
           servico: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -695,7 +713,7 @@ export type Database = {
         Returns: string
       }
       get_public_subscription_price: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           price_cents: number
           updated_at: string
