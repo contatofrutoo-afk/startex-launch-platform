@@ -367,6 +367,30 @@ const db: Record<string, Row[]> = {
       updated_at: nowIso(),
     },
   ],
+  banners: [
+    {
+      id: "ba000000-0000-4000-8000-000000000001",
+      title: "Imersão Ousados: vendas no digital",
+      description: "Garanta sua vaga na próxima imersão e acelere as vendas do seu negócio.",
+      image_url: IMAGES[2],
+      link_url: "/eventos",
+      active: true,
+      sort_order: 1,
+      created_at: dateFromNow(-3, 9, 0),
+      updated_at: nowIso(),
+    },
+    {
+      id: "ba000000-0000-4000-8000-000000000002",
+      title: "Comunidade Ousados",
+      description: "Lives, networking e novidades para quem empreende com a gente.",
+      image_url: IMAGES[0],
+      link_url: "/lives",
+      active: true,
+      sort_order: 2,
+      created_at: dateFromNow(-6, 9, 0),
+      updated_at: nowIso(),
+    },
+  ],
   tracks: [
     {
       id: T1,
@@ -987,6 +1011,7 @@ const ID_TABLES = new Set([
   "lessons",
   "sessions",
   "events",
+  "banners",
   "products",
   "orders",
   "service_cards",
@@ -1124,6 +1149,14 @@ function makeRow(table: string, input: Row): Row {
     if (row["price_cents"] === undefined) row["price_cents"] = 0;
     if (row["active"] === undefined) row["active"] = true;
     if (row["cover_url"] === undefined) row["cover_url"] = null;
+  }
+  if (table === "banners") {
+    if (row["title"] === undefined) row["title"] = "";
+    if (row["description"] === undefined) row["description"] = "";
+    if (row["link_url"] === undefined) row["link_url"] = null;
+    if (row["active"] === undefined) row["active"] = true;
+    if (row["sort_order"] === undefined) row["sort_order"] = 0;
+    if (row["image_url"] === undefined) row["image_url"] = "";
   }
   if (table === "products") {
     if (row["active"] === undefined) row["active"] = true;

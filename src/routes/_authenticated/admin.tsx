@@ -53,6 +53,7 @@ import { Switch } from "@/components/ui/switch";
 import { PageContainer } from "@/components/app/AppShell";
 import { AdminMercadoPago } from "@/components/admin/AdminMercadoPago";
 import { AdminEvents } from "@/components/admin/AdminEvents";
+import { AdminBanners } from "@/components/admin/AdminBanners";
 import { AdminSponsorCards } from "@/components/marketplace/AdminSponsorCards";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
@@ -141,10 +142,11 @@ function AdminPage() {
         <h1 className="text-3xl font-bold sm:text-4xl">Admin</h1>
       </div>
       <p className="mt-2 text-muted-foreground">
-        Gerencie aulas, trilhas, lives, produtos, alunos, vendas, destaques e pagamentos.
+        Gerencie aulas, trilhas, lives, eventos, banners, produtos, alunos, vendas, destaques e
+        pagamentos.
       </p>
       <Tabs defaultValue="aulas" className="mt-8">
-        <TabsList className="grid w-full grid-cols-2 sm:w-auto sm:grid-cols-8">
+        <TabsList className="grid w-full grid-cols-2 sm:w-auto sm:grid-cols-9">
           <TabsTrigger value="aulas">
             <Clapperboard className="mr-2 size-4" /> Aulas
           </TabsTrigger>
@@ -153,6 +155,9 @@ function AdminPage() {
           </TabsTrigger>
           <TabsTrigger value="eventos">
             <CalendarDays className="mr-2 size-4" /> Eventos
+          </TabsTrigger>
+          <TabsTrigger value="banners">
+            <ImageIcon className="mr-2 size-4" /> Banners
           </TabsTrigger>
           <TabsTrigger value="loja">
             <ShoppingBag className="mr-2 size-4" /> Loja
@@ -178,6 +183,9 @@ function AdminPage() {
         </TabsContent>
         <TabsContent value="eventos" className="mt-6">
           <AdminEvents />
+        </TabsContent>
+        <TabsContent value="banners" className="mt-6">
+          <AdminBanners />
         </TabsContent>
         <TabsContent value="loja" className="mt-6">
           <AdminProducts />

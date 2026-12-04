@@ -22,6 +22,7 @@ Aplique no SQL Editor do Lovable Cloud (ou peça ao Lovable; não edite `supabas
 8. `docs/sql/grant_admin.sql`
 9. `drizzle/migrations/0002_restrict_capas_reads.sql`
 10. `docs/sql/events.sql` (tabela de eventos + RLS + capas de eventos; idempotente)
+11. `docs/sql/banners.sql` (tabela de banners da aba Trilhas + RLS + leitura das capas; idempotente)
 
 **SQL pronto para colar da parte 2/3:** `docs/sql/lovable_cloud_parte2_3.sql`. Cria tabelas/RLS/políticas abaixo, buckets e políticas de storage:
 
@@ -46,6 +47,13 @@ Aplique no SQL Editor do Lovable Cloud (ou peça ao Lovable; não edite `supabas
 - RLS: SELECT para membros autenticados quando `active=true` (admin vê tudo); INSERT/UPDATE/DELETE só admin.
 - Capa em `capas` (bucket privado, 2 MB, JPEG/PNG/GIF): leitura via URL assinada para eventos publicados.
 - Compra usa o fluxo Mercado Pago existente (`kind: "event"`), com `price_cents` como valor do ingresso.
+
+### `banners` (divulgação no topo de Trilhas)
+
+- `id uuid pk default gen_random_uuid()`, `title text default ''`, `description text default ''`, `image_url text`, `link_url text null`, `active bool default true`, `sort_order int default 0`, `created_at`/`updated_at timestamptz`.
+- RLS: SELECT para membros autenticados quando `active=true` (admin vê tudo); INSERT/UPDATE/DELETE só admin.
+- Imagem em `capas` (bucket privado, 2 MB): JPG ou PNG, dimensão recomendada **600 × 400**; leitura via URL assinada para banners publicados.
+- A aba **Trilhas** exibe os banners ativos ao lado da saudação; com mais de um, alterna automaticamente. Cadastro em **Admin → Banners**.
 
 ### Ajustes recomendados
 

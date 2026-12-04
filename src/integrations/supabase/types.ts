@@ -8,6 +8,43 @@ export type Database = {
   };
   public: {
     Tables: {
+      banners: {
+        Row: {
+          active: boolean;
+          created_at: string;
+          description: string;
+          id: string;
+          image_url: string;
+          link_url: string | null;
+          sort_order: number;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          image_url: string;
+          link_url?: string | null;
+          sort_order?: number;
+          title?: string;
+          updated_at?: string;
+        };
+        Update: {
+          active?: boolean;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          image_url?: string;
+          link_url?: string | null;
+          sort_order?: number;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       community_message_likes: {
         Row: {
           created_at: string;

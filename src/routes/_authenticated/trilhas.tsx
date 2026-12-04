@@ -7,6 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { LessonCard, LessonRow } from "@/components/app/LessonCard";
 import { SubscribeButton } from "@/components/app/SubscribeButton";
+import { BannerCarousel } from "@/components/banners/BannerCarousel";
+import { useBanners } from "@/hooks/use-banners";
 import { memberQueryKey, useMember } from "@/hooks/use-member";
 import { progressPercent, useCatalog } from "@/hooks/use-catalog";
 import { firstName } from "@/lib/format";
@@ -32,6 +34,7 @@ function TrilhasPage() {
   const queryClient = useQueryClient();
   const member = useMember();
   const catalog = useCatalog();
+  const banners = useBanners();
   const { assinatura } = Route.useSearch();
   const hasAccess = member.data?.hasAccess ?? false;
   const hasAccessRef = useRef(hasAccess);
@@ -80,14 +83,27 @@ function TrilhasPage() {
   return (
     <div className="space-y-10 pb-16 pt-8">
       <div className="px-4 sm:px-8">
-        {member.isLoading ? (
-          <Skeleton className="h-10 w-64" />
-        ) : (
-          <h1 className="text-3xl font-extrabold sm:text-4xl">
-            Boas-vindas{name ? `, ${name}` : ""}!
-          </h1>
-        )}
-        <p className="mt-1 text-muted-foreground">Escolha uma trilha e continue de onde parou.</p>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            {member.isLoading ? (
+              <Skeleton className="h-10 w-64" />
+            ) : (
+              <h1 className="text-3xl font-extrabold sm:text-4xl">
+                Boas-vindas{name ? `, ${name}` : ""}!
+              </h1>
+            )}
+            <p className="mt-1 text-muted-foreground">
+              Escolha uma trilha e continue de onde parou.
+            </p>
+          </div>
+          <div className="w-full lg:max-w-[520px] lg:shrink-0 xl:max-w-[600px]">
+            {banners.isLoading ? (
+              <Skeleton className="aspect-[3/2] w-full rounded-2xl" />
+            ) : (
+              <BannerCarousel banners={banners.data ?? []} />
+            )}
+          </div>
+        </div>
       </div>
 
       {member.data && !hasAccess && (
