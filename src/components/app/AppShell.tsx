@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import {
   CalendarDays,
   Clapperboard,
+  GraduationCap,
   LogOut,
   Menu,
   MessagesSquare,
@@ -27,6 +28,7 @@ const NAV = [
   { to: "/comunidade", label: "Comunidade", icon: MessagesSquare },
   { to: "/marketplace", label: "Marketplace", icon: Store },
   { to: "/loja", label: "Loja", icon: ShoppingBag },
+  { to: "/mestrra", label: "Mestrra", icon: GraduationCap },
   { to: "/meus-produtos", label: "Meus produtos", icon: Package },
   { to: "/minha-conta", label: "Minha conta", icon: UserRound },
 ] as const;
