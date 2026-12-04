@@ -49,7 +49,10 @@ async function fetchMember(): Promise<Member | null> {
       .eq("user_id", user.id)
       .maybeSingle(),
   ]);
-  if (profileRes.error) throw profileRes.error;
+  if (profileRes.error) throw new Error(`Falha ao carregar perfil: ${profileRes.error.message}`);
+  if (rolesRes.error) throw new Error(`Falha ao carregar papéis: ${rolesRes.error.message}`);
+  if (accessRes.error) throw new Error(`Falha ao verificar acesso: ${accessRes.error.message}`);
+  if (subRes.error) throw new Error(`Falha ao carregar assinatura: ${subRes.error.message}`);
 
   const profile = profileRes.data as ProfileRow | null;
   const email = (user.email || "").trim().toLowerCase();

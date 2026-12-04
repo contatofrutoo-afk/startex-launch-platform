@@ -15,9 +15,15 @@ export const Route = createFileRoute("/_authenticated/lives")({
   head: () => ({
     meta: [
       { title: "Lives e Hot Seats — Ousados" },
-      { name: "description", content: "Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais do Ousados." },
+      {
+        name: "description",
+        content: "Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais do Ousados.",
+      },
       { property: "og:title", content: "Lives e Hot Seats — Ousados" },
-      { property: "og:description", content: "Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais do Ousados." },
+      {
+        property: "og:description",
+        content: "Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais do Ousados.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -29,7 +35,7 @@ function useSessions() {
   return useQuery({
     queryKey: ["sessions"],
     queryFn: async () => {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await supabase
         .from("sessions")
         .select("*")
         .order("starts_at", { ascending: true });
@@ -48,14 +54,20 @@ function typeIcon(type: string) {
 function SessionCard({ s, past }: { s: LiveSession; past: boolean }) {
   const special = s.type === "aula_especial";
   return (
-    <article className={`rounded-2xl border p-5 ${special ? "border-primary/50 bg-primary/5" : "border-border bg-card"}`}>
+    <article
+      className={`rounded-2xl border p-5 ${special ? "border-primary/50 bg-primary/5" : "border-border bg-card"}`}
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant={special ? "default" : "secondary"} className="gap-1">
               {typeIcon(s.type)} {sessionTypeLabel(s.type)}
             </Badge>
-            {special && <span className="text-xs font-semibold uppercase tracking-wide text-primary">Destaque</span>}
+            {special && (
+              <span className="text-xs font-semibold uppercase tracking-wide text-primary">
+                Destaque
+              </span>
+            )}
           </div>
           <h3 className="mt-2 text-lg font-semibold">{s.title}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{formatDateTimeSP(s.starts_at)}</p>
@@ -80,7 +92,9 @@ function SessionCard({ s, past }: { s: LiveSession; past: boolean }) {
           )}
         </div>
       </div>
-      {s.description && <p className="mt-3 whitespace-pre-line text-sm text-muted-foreground">{s.description}</p>}
+      {s.description && (
+        <p className="mt-3 whitespace-pre-line text-sm text-muted-foreground">{s.description}</p>
+      )}
     </article>
   );
 }
@@ -105,7 +119,9 @@ function LivesPage() {
         <div className="mt-8 flex max-w-xl flex-col items-start gap-4 rounded-2xl border border-primary/40 bg-card p-6">
           <Lock className="size-8 text-primary" />
           <p className="font-display text-lg font-semibold">Conteúdo exclusivo para assinantes</p>
-          <p className="text-muted-foreground">Assine para ver a agenda, entrar nas sessões ao vivo e assistir aos replays.</p>
+          <p className="text-muted-foreground">
+            Assine para ver a agenda, entrar nas sessões ao vivo e assistir aos replays.
+          </p>
           <SubscribeButton />
         </div>
       </PageContainer>
@@ -116,7 +132,8 @@ function LivesPage() {
     <PageContainer>
       <h1 className="text-3xl font-bold sm:text-4xl">Lives e Hot Seats</h1>
       <p className="mt-2 text-muted-foreground">
-        Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais. Horários em Brasília (America/Sao_Paulo).
+        Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais. Horários em Brasília
+        (America/Sao_Paulo).
       </p>
 
       {sessions.isLoading && (
@@ -129,7 +146,7 @@ function LivesPage() {
       {sessions.isError && (
         <div className="mt-8 rounded-xl border border-destructive/40 bg-card p-5 text-sm">
           Não foi possível carregar a agenda.{" "}
-          {String((sessions.error as any)?.message ?? "").includes("sessions")
+          {String(sessions.error?.message ?? "").includes("sessions")
             ? "A tabela de sessões ainda não foi criada no banco (solicite no Lovable)."
             : "Tente novamente."}
         </div>

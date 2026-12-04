@@ -2,11 +2,12 @@ import { createMercadoPagoCheckout } from "@/lib/mercadopago.functions";
 
 export type PaymentProvider = "stripe" | "mercadopago" | "manual" | "pix_future";
 
-export type CheckoutKind = "subscription" | "product";
+export type CheckoutKind = "subscription" | "product" | "event";
 
 export interface CheckoutRequest {
   kind: CheckoutKind;
   productId?: string;
+  eventId?: string;
   successUrl: string;
   cancelUrl: string;
 }
@@ -22,6 +23,10 @@ export interface PaymentAdapter {
 }
 
 export const STRIPE_PRICE_SUBSCRIPTION_BRL_297 = "price_startex_297_brl_monthly";
+
+export function isDemoMode(): boolean {
+  return import.meta.env.MODE === "demo";
+}
 
 export function paymentsConfigured(): boolean {
   return import.meta.env.MODE === "demo" || Boolean(import.meta.env["VITE_STRIPE_PUBLISHABLE_KEY"]);
@@ -74,6 +79,55 @@ export const mercadopagoAdapter: PaymentAdapter = {
   },
 };
 
+type InvocationUrlData = { url?: unknown };
+
+function invocationError(error: unknown, fallback: string): string {
+  if (error instanceof Error && error.message) return error.message;
+  if (typeof error === "object" && error !== null && "message" in error) {
+    const message = (error as { message?: unknown }).message;
+    if (typeof message === "string" && message) return message;
+  }
+  return fallback;
+}
+
+function invocationUrl(data: InvocationUrlData | null): string | null {
+  const url = data?.url;
+  return typeof url === "string" && url ? url : null;
+}
+
+export const demoAdapter: PaymentAdapter = {
+  provider: "mercadopago",
+  async createCheckout(req) {
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { data, error } = await supabase.functions.invoke<InvocationUrlData>(
+      "mercadopago-checkout",
+      { body: req },
+    );
+    if (error)
+      return {
+        unavailable: true,
+        message: invocationError(error, "Não foi possível iniciar o checkout."),
+      };
+    const url = invocationUrl(data);
+    if (!url) return { unavailable: true, message: "Não foi possível iniciar o checkout." };
+    return { url };
+  },
+  async openCustomerPortal(returnUrl) {
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { data, error } = await supabase.functions.invoke<InvocationUrlData>("customer-portal", {
+      body: { returnUrl },
+    });
+    if (error)
+      return {
+        unavailable: true,
+        message: invocationError(error, "Não foi possível abrir o portal."),
+      };
+    const url = invocationUrl(data);
+    if (!url) return { unavailable: true, message: "Não foi possível abrir o portal." };
+    return { url };
+  },
+};
+
 export function getPaymentAdapter(): PaymentAdapter {
-  return mercadopagoAdapter;
+  return isDemoMode() ? demoAdapter : mercadopagoAdapter;
 }

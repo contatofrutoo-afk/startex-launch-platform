@@ -30,7 +30,11 @@ function useLesson(id: string) {
   return useQuery({
     queryKey: ["lesson", id],
     queryFn: async () => {
-      const { data: lesson, error } = await supabase.from("lessons").select("*").eq("id", id).maybeSingle();
+      const { data: lesson, error } = await supabase
+        .from("lessons")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
       if (error) throw error;
       if (!lesson) return null;
       const [trackRes, siblingsRes, mediaRes, progressRes] = await Promise.all([
@@ -47,7 +51,9 @@ function useLesson(id: string) {
       let videoUrl: string | null = null;
       const media = mediaRes.data;
       if (media?.source_type === "upload" && media.video_path) {
-        const { data: signed } = await supabase.storage.from("videos").createSignedUrl(media.video_path, 60 * 60);
+        const { data: signed } = await supabase.storage
+          .from("videos")
+          .createSignedUrl(media.video_path, 60 * 60);
         videoUrl = signed?.signedUrl ?? null;
       }
       return {
@@ -89,14 +95,18 @@ function AulaPage() {
   const toggleComplete = useMutation({
     mutationFn: async (completed: boolean) => {
       if (!userId) throw new Error("Sessão expirada");
-      const { error } = await supabase.from("lesson_progress").upsert(
-        { user_id: userId, lesson_id: id, completed, progress_percent: completed ? 100 : 10 },
-        { onConflict: "user_id,lesson_id" },
-      );
+      const { error } = await supabase
+        .from("lesson_progress")
+        .upsert(
+          { user_id: userId, lesson_id: id, completed, progress_percent: completed ? 100 : 10 },
+          { onConflict: "user_id,lesson_id" },
+        );
       if (error) throw error;
     },
     onSuccess: (_d, completed) => {
-      toast.success(completed ? "Aula marcada como concluída." : "Aula marcada como não concluída.");
+      toast.success(
+        completed ? "Aula marcada como concluída." : "Aula marcada como não concluída.",
+      );
       queryClient.invalidateQueries({ queryKey: ["lesson", id] });
       queryClient.invalidateQueries({ queryKey: ["catalog"] });
     },
@@ -117,7 +127,9 @@ function AulaPage() {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <p className="font-display text-xl font-semibold">Aula não encontrada</p>
-        <p className="mt-2 text-muted-foreground">Ela pode ter sido removida ou ainda não foi publicada.</p>
+        <p className="mt-2 text-muted-foreground">
+          Ela pode ter sido removida ou ainda não foi publicada.
+        </p>
         <Button asChild className="mt-6">
           <Link to="/trilhas">Voltar para as trilhas</Link>
         </Button>
@@ -133,7 +145,10 @@ function AulaPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-8">
-      <Link to="/trilhas" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <Link
+        to="/trilhas"
+        className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+      >
         <ArrowLeft className="size-4" /> Trilhas
       </Link>
 
@@ -143,10 +158,16 @@ function AulaPage() {
             {!unlocked ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
                 {lesson.thumbnail_url && (
-                  <img src={lesson.thumbnail_url} alt="" className="absolute inset-0 -z-0 h-full w-full object-cover opacity-20" />
+                  <img
+                    src={lesson.thumbnail_url}
+                    alt=""
+                    className="absolute inset-0 -z-0 h-full w-full object-cover opacity-20"
+                  />
                 )}
                 <Lock className="relative size-10 text-primary" />
-                <p className="relative max-w-sm font-semibold">Esta aula é exclusiva para assinantes.</p>
+                <p className="relative max-w-sm font-semibold">
+                  Esta aula é exclusiva para assinantes.
+                </p>
                 <SubscribeButton className="relative" />
               </div>
             ) : ytId ? (
@@ -158,11 +179,21 @@ function AulaPage() {
                 allowFullScreen
               />
             ) : videoUrl ? (
-              <video className="absolute inset-0 h-full w-full bg-background" src={videoUrl} controls playsInline poster={lesson.thumbnail_url ?? undefined} />
+              <video
+                className="absolute inset-0 h-full w-full bg-background"
+                src={videoUrl}
+                controls
+                playsInline
+                poster={lesson.thumbnail_url ?? undefined}
+              />
             ) : (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
                 {lesson.thumbnail_url && (
-                  <img src={lesson.thumbnail_url} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+                  <img
+                    src={lesson.thumbnail_url}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover opacity-25"
+                  />
                 )}
                 <Film className="relative size-10 text-muted-foreground" />
                 <p className="relative max-w-sm text-muted-foreground">
@@ -178,7 +209,9 @@ function AulaPage() {
             <div>
               {track && <p className="text-sm font-semibold text-primary">{track.title}</p>}
               <h1 className="mt-1 text-2xl font-bold sm:text-3xl">{lesson.title}</h1>
-              <p className="mt-1 text-sm text-muted-foreground">{formatDuration(lesson.duration_seconds)}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {formatDuration(lesson.duration_seconds)}
+              </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
               {unlocked && (
@@ -201,7 +234,9 @@ function AulaPage() {
             </div>
           </div>
           {lesson.description && (
-            <p className="mt-6 whitespace-pre-line leading-relaxed text-muted-foreground">{lesson.description}</p>
+            <p className="mt-6 whitespace-pre-line leading-relaxed text-muted-foreground">
+              {lesson.description}
+            </p>
           )}
         </div>
 
@@ -215,7 +250,9 @@ function AulaPage() {
                   params={{ id: s.id }}
                   className={`flex items-center gap-3 rounded-lg px-2 py-2.5 text-sm transition-colors hover:bg-secondary ${s.id === lesson.id ? "bg-secondary text-foreground" : "text-muted-foreground"}`}
                 >
-                  <span className="w-5 text-center font-display font-bold text-primary/70">{i + 1}</span>
+                  <span className="w-5 text-center font-display font-bold text-primary/70">
+                    {i + 1}
+                  </span>
                   <span className="line-clamp-2 flex-1">{s.title}</span>
                   <span className="text-xs">{formatDuration(s.duration_seconds)}</span>
                 </Link>

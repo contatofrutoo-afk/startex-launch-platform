@@ -123,7 +123,7 @@ function MinhaContaPage() {
         .from(AVATAR_BUCKET)
         .getPublicUrl(uploadData.path);
       const publicUrl = publicData.publicUrl;
-      const { error: updateError } = await (supabase as any)
+      const { error: updateError } = await supabase
         .from("profiles")
         .update({ avatar_url: publicUrl })
         .eq("id", member.userId);
@@ -145,7 +145,7 @@ function MinhaContaPage() {
     if (!member) return;
     setAvatarUploading(true);
     try {
-      const { error } = await (supabase as any)
+      const { error } = await supabase
         .from("profiles")
         .update({ avatar_url: "" })
         .eq("id", member.userId);
@@ -173,7 +173,7 @@ function MinhaContaPage() {
     }
     setErrors({});
     setSaving(true);
-    const { error } = await (supabase as any)
+    const { error } = await supabase
       .from("profiles")
       .update({
         nome: parsed.data.nome,
@@ -228,8 +228,8 @@ function MinhaContaPage() {
               )}
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
-              Assinatura paga via Mercado Pago. Para cancelar ou atualizar dados de pagamento,
-              fale com a equipe Ousados; o acesso continua até o fim do período pago.
+              Assinatura paga via Mercado Pago. Para cancelar ou atualizar dados de pagamento, fale
+              com a equipe Ousados; o acesso continua até o fim do período pago.
             </p>
           </section>
 

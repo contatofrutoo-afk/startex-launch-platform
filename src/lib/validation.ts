@@ -13,15 +13,18 @@ export const signupSchema = z.object({
     .trim()
     .email({ message: "Informe um e-mail válido." })
     .max(255, { message: "E-mail muito longo." }),
-  telefone: z
-    .string()
-    .refine((v) => {
+  telefone: z.string().refine(
+    (v) => {
       const digits = v.replace(/\D/g, "");
       return digits.length === 10 || digits.length === 11;
-    }, { message: "Informe um telefone com DDD." }),
+    },
+    { message: "Informe um telefone com DDD." },
+  ),
   senha: z
     .string()
-    .min(PASSWORD_MIN_LENGTH, { message: `A senha precisa ter pelo menos ${PASSWORD_MIN_LENGTH} caracteres.` })
+    .min(PASSWORD_MIN_LENGTH, {
+      message: `A senha precisa ter pelo menos ${PASSWORD_MIN_LENGTH} caracteres.`,
+    })
     .max(72, { message: "A senha deve ter no máximo 72 caracteres." }),
   aceite: z.literal(true, {
     errorMap: () => ({ message: "Você precisa aceitar os Termos e a Política de Privacidade." }),
@@ -39,11 +42,16 @@ export const newPasswordSchema = z
   .object({
     senha: z
       .string()
-      .min(PASSWORD_MIN_LENGTH, { message: `A senha precisa ter pelo menos ${PASSWORD_MIN_LENGTH} caracteres.` })
+      .min(PASSWORD_MIN_LENGTH, {
+        message: `A senha precisa ter pelo menos ${PASSWORD_MIN_LENGTH} caracteres.`,
+      })
       .max(72),
     confirmar: z.string(),
   })
-  .refine((v) => v.senha === v.confirmar, { message: "As senhas não conferem.", path: ["confirmar"] });
+  .refine((v) => v.senha === v.confirmar, {
+    message: "As senhas não conferem.",
+    path: ["confirmar"],
+  });
 
 /** Aceita só caminhos internos (evita redirecionamento para outro site). */
 export function safeRedirect(value: unknown, fallback = "/trilhas"): string {

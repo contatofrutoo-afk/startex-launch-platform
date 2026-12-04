@@ -9,14 +9,29 @@ export type Progress = Tables<"lesson_progress">;
 
 export type TrackWithLessons = Track & { lessons: Lesson[] };
 
-export function useCatalog() {
+function useCatalogUser() {
   return useQuery({
-    queryKey: ["catalog"],
+    queryKey: ["catalog-user"],
+    queryFn: async () => {
+      const { data, error } = await supabase.auth.getUser();
+      if (error) throw new Error(`Falha ao identificar o usuário: ${error.message}`);
+      return data.user;
+    },
+    staleTime: 60_000,
+  });
+}
+
+export function useCatalog() {
+  const userQuery = useCatalogUser();
+  const userId = userQuery.data?.id ?? "";
+  return useQuery({
+    queryKey: ["catalog", userId],
+    enabled: userQuery.data !== undefined,
     queryFn: async () => {
       const [tracksRes, lessonsRes, progressRes] = await Promise.all([
         supabase.from("tracks").select("*").eq("published", true).order("position"),
         supabase.from("lessons").select("*").eq("published", true).order("position"),
-        supabase.from("lesson_progress").select("*"),
+        supabase.from("lesson_progress").select("*").eq("user_id", userId),
       ]);
       if (tracksRes.error) throw tracksRes.error;
       if (lessonsRes.error) throw lessonsRes.error;

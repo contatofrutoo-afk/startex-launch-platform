@@ -18,7 +18,10 @@ export const Route = createFileRoute("/cadastro")({
   head: () => ({
     meta: [
       { title: "Criar conta — Ousados" },
-      { name: "description", content: "Cadastre-se no Ousados e acesse as trilhas de aulas para empreendedores." },
+      {
+        name: "description",
+        content: "Cadastre-se no Ousados e acesse as trilhas de aulas para empreendedores.",
+      },
       { property: "og:title", content: "Criar conta — Ousados" },
       { property: "og:description", content: "Cadastre-se na área de membros Ousados." },
       { property: "og:type", content: "website" },
@@ -135,7 +138,9 @@ function CadastroPage() {
             onChange={(e) => setForm({ ...form, senha: e.target.value })}
             className="mt-1.5"
           />
-          <p className="mt-1 text-xs text-muted-foreground">Mínimo de {PASSWORD_MIN_LENGTH} caracteres.</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Mínimo de {PASSWORD_MIN_LENGTH} caracteres.
+          </p>
           <FieldError message={errors["senha"]} />
         </div>
         <div>
@@ -146,7 +151,10 @@ function CadastroPage() {
               onCheckedChange={(v) => setForm({ ...form, aceite: v === true })}
               className="mt-0.5"
             />
-            <Label htmlFor="aceite" className="text-sm font-normal leading-snug text-muted-foreground">
+            <Label
+              htmlFor="aceite"
+              className="text-sm font-normal leading-snug text-muted-foreground"
+            >
               Li e aceito os{" "}
               <Link to="/termos" target="_blank" className="text-primary hover:underline">
                 Termos de Uso

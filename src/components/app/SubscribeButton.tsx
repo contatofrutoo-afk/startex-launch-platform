@@ -19,7 +19,8 @@ type SubscribeButtonProps = Pick<ButtonProps, "size" | "className"> & {
 export function SubscribeButton({ size = "default", className, label }: SubscribeButtonProps) {
   const priceCents = useSubscriptionPriceCents();
   const price = formatBRL(priceCents, { compact: true });
-  const { startCheckout, loading, unavailable, setUnavailable, message } = useSubscriptionCheckout();
+  const { startCheckout, loading, unavailable, setUnavailable, message } =
+    useSubscriptionCheckout();
 
   return (
     <>
@@ -37,9 +38,8 @@ export function SubscribeButton({ size = "default", className, label }: Subscrib
           <DialogHeader>
             <DialogTitle>Assinatura Ousados — {price}/mês</DialogTitle>
             <DialogDescription>
-              {message ??
-                "O pagamento via Mercado Pago não está disponível neste momento."}{" "}
-              Tente novamente em instantes ou fale com a equipe Ousados para liberação manual.
+              {message ?? "O pagamento via Mercado Pago não está disponível neste momento."} Tente
+              novamente em instantes ou fale com a equipe Ousados para liberação manual.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

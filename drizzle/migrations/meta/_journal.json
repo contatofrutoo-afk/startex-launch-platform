@@ -22,6 +22,13 @@
       "when": 1795025814188,
       "tag": "0002_restrict_capas_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795040000000,
+      "tag": "0003_events",
+      "breakpoints": true
     }
   ]
 }

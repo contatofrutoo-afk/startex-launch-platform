@@ -81,16 +81,34 @@ const STEPS = (price: string) => [
 ];
 
 const PILLARS = [
-  { title: "Impulsionar", text: "Empurramos empreendedores para o próximo nível, com pressão positiva e repertório." },
-  { title: "Motivar", text: "Energia, referência e prova social de quem também está construindo na prática." },
+  {
+    title: "Impulsionar",
+    text: "Empurramos empreendedores para o próximo nível, com pressão positiva e repertório.",
+  },
+  {
+    title: "Motivar",
+    text: "Energia, referência e prova social de quem também está construindo na prática.",
+  },
   { title: "Conectar", text: "As pessoas certas, na mesma mesa, com a mesma ambição de crescer." },
-  { title: "Gerar negócios", text: "Conexão que vira parceria, indicação, contrato e resultado real." },
+  {
+    title: "Gerar negócios",
+    text: "Conexão que vira parceria, indicação, contrato e resultado real.",
+  },
 ];
 
 const VALUES = [
-  { title: "Inovadora", text: "Não tem medo de propor ideias novas, quebrar padrões ou pensar diferente do senso comum." },
-  { title: "Destemida", text: "Enfrenta desafios, assume riscos calculados e age apesar do medo para alcançar seus objetivos." },
-  { title: "Autêntica", text: "Fiel aos próprios instintos e vontades, sem se importar excessivamente com a opinião alheia." },
+  {
+    title: "Inovadora",
+    text: "Não tem medo de propor ideias novas, quebrar padrões ou pensar diferente do senso comum.",
+  },
+  {
+    title: "Destemida",
+    text: "Enfrenta desafios, assume riscos calculados e age apesar do medo para alcançar seus objetivos.",
+  },
+  {
+    title: "Autêntica",
+    text: "Fiel aos próprios instintos e vontades, sem se importar excessivamente com a opinião alheia.",
+  },
 ];
 
 const MANIFESTO = [
@@ -202,7 +220,10 @@ function SalesPage() {
           <h2 className="text-3xl font-bold sm:text-4xl">Um movimento. Não uma plateia.</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PILLARS.map(({ title, text }, i) => (
-              <article key={title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+              <article
+                key={title}
+                className="rounded-2xl border border-border bg-card p-6 shadow-card"
+              >
                 <span className="font-display text-3xl font-extrabold text-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -220,12 +241,15 @@ function SalesPage() {
       {/* Values */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">
-          Ousado não é quem não sente medo. <span className="text-primary">É quem age apesar dele.</span>
+          Ousado não é quem não sente medo.{" "}
+          <span className="text-primary">É quem age apesar dele.</span>
         </h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {VALUES.map(({ title, text }, i) => (
             <article key={title} className="border-l-2 border-primary pl-5">
-              <span className="text-sm font-semibold text-primary">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-sm font-semibold text-primary">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <h3 className="mt-1 text-xl font-semibold">{title}</h3>
               <p className="mt-2 text-muted-foreground">{text}</p>
             </article>

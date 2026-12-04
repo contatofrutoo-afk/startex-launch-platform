@@ -36,11 +36,16 @@ const adminSignupSchema = z
       .max(255, { message: "E-mail muito longo." }),
     senha: z
       .string()
-      .min(PASSWORD_MIN_LENGTH, { message: `A senha precisa ter pelo menos ${PASSWORD_MIN_LENGTH} caracteres.` })
+      .min(PASSWORD_MIN_LENGTH, {
+        message: `A senha precisa ter pelo menos ${PASSWORD_MIN_LENGTH} caracteres.`,
+      })
       .max(72, { message: "A senha deve ter no máximo 72 caracteres." }),
     confirmar: z.string(),
   })
-  .refine((v) => v.senha === v.confirmar, { message: "As senhas não conferem.", path: ["confirmar"] });
+  .refine((v) => v.senha === v.confirmar, {
+    message: "As senhas não conferem.",
+    path: ["confirmar"],
+  });
 
 async function userIsAdmin(user: { id: string; email?: string | null } | null): Promise<boolean> {
   if (!user) return false;

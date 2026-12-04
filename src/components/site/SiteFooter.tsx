@@ -25,7 +25,10 @@ export function SiteFooter() {
         </nav>
         <div className="grid gap-2 text-sm">
           <span className="font-display font-semibold text-foreground">Contato</span>
-          <a href="mailto:contato@startex.com.br" className="text-muted-foreground hover:text-foreground">
+          <a
+            href="mailto:contato@startex.com.br"
+            className="text-muted-foreground hover:text-foreground"
+          >
             contato@startex.com.br
           </a>
         </div>

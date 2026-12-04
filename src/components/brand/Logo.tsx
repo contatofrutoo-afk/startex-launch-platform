@@ -3,7 +3,12 @@ import { cn } from "@/lib/utils";
 
 function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn("font-display font-extrabold lowercase leading-none tracking-tight text-foreground", className)}>
+    <span
+      className={cn(
+        "font-display font-extrabold lowercase leading-none tracking-tight text-foreground",
+        className,
+      )}
+    >
       ousados<span className="text-primary">.</span>
     </span>
   );

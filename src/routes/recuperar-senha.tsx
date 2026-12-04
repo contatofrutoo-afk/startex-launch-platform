@@ -63,7 +63,10 @@ function RecuperarSenhaPage() {
       {sent ? (
         <div className="flex flex-col items-center gap-3 text-center">
           <MailCheck className="size-10 text-primary" />
-          <p>Se houver uma conta com esse e-mail, você receberá o link em instantes. Confira também a caixa de spam.</p>
+          <p>
+            Se houver uma conta com esse e-mail, você receberá o link em instantes. Confira também a
+            caixa de spam.
+          </p>
         </div>
       ) : (
         <form onSubmit={onSubmit} className="space-y-4" noValidate>

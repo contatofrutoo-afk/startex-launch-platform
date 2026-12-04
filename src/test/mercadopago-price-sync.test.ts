@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   buildProductPreference,
   buildSubscriptionCheckoutPayload,
@@ -151,11 +151,30 @@ describe("checkout da assinatura Ousados", () => {
     expect(payload.external_reference).toBe("subscription:user-1");
   });
 
-  it("usa o site publicado como retorno quando a origem não é https", () => {
-    expect(checkoutOrigin("http://localhost:8080")).toBe("https://startexedu.lovable.app");
+  it("mantém localhost fora de produção e cai no site publicado em produção", () => {
+    expect(checkoutOrigin("http://localhost:8080")).toBe("http://localhost:8080");
+    expect(checkoutOrigin("http://127.0.0.1:4173/")).toBe("http://127.0.0.1:4173");
     expect(checkoutOrigin("https://startexedu.lovable.app/")).toBe(
       "https://startexedu.lovable.app",
     );
+    expect(checkoutOrigin("http://evil.example")).toBe("https://startexedu.lovable.app");
+
+    vi.stubEnv("MODE", "production");
+    try {
+      expect(checkoutOrigin("http://localhost:8080")).toBe("https://startexedu.lovable.app");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("usa VITE_PUBLISHED_APP_URL como fallback quando configurado", () => {
+    vi.stubEnv("MODE", "production");
+    vi.stubEnv("VITE_PUBLISHED_APP_URL", "https://custom.example/");
+    try {
+      expect(checkoutOrigin("http://localhost:8080")).toBe("https://custom.example");
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("monta o texto assinado do webhook no formato do Mercado Pago", () => {

@@ -313,6 +313,60 @@ const db: Record<string, Row[]> = {
       created_at: dateFromNow(-2, 10, 0),
     },
   ],
+  events: [
+    {
+      id: "ab000000-0000-4000-8000-000000000001",
+      title: "Imersão Startex: vendas no digital",
+      description:
+        "Um dia inteiro de conteúdo prático sobre como atrair, atender e vender para clientes nas redes sociais, com estudos de caso e exercícios guiados.",
+      location: "São Paulo — SP",
+      starts_at: dateFromNow(14, 9, 0),
+      price_cents: 19700,
+      cover_url: IMAGES[0],
+      active: true,
+      created_at: dateFromNow(-10, 9, 0),
+      updated_at: nowIso(),
+    },
+    {
+      id: "ab000000-0000-4000-8000-000000000002",
+      title: "Workshop de precificação para MEI",
+      description:
+        "Aprenda a calcular custo, margem e preço de venda com uma planilha simples e descubra o preço certo para o seu produto.",
+      location: "Online (Zoom)",
+      starts_at: dateFromNow(21, 19, 30),
+      price_cents: 9700,
+      cover_url: IMAGES[1],
+      active: true,
+      created_at: dateFromNow(-8, 9, 0),
+      updated_at: nowIso(),
+    },
+    {
+      id: "ab000000-0000-4000-8000-000000000003",
+      title: "Encontro Startex de empreendedoras",
+      description:
+        "Uma tarde de networking, trocas e apresentações de negócios da comunidade Startex. Vagas limitadas.",
+      location: "Belo Horizonte — MG",
+      starts_at: dateFromNow(35, 14, 0),
+      price_cents: 4900,
+      cover_url: IMAGES[2],
+      active: true,
+      created_at: dateFromNow(-5, 9, 0),
+      updated_at: nowIso(),
+    },
+    {
+      id: "ab000000-0000-4000-8000-000000000004",
+      title: "Live especial: finanças do negócio",
+      description:
+        "Replay do encontro sobre fluxo de caixa, separação de contas e organização financeira para pequenos negócios.",
+      location: "Online",
+      starts_at: dateFromNow(-12, 19, 0),
+      price_cents: 0,
+      cover_url: IMAGES[0],
+      active: true,
+      created_at: dateFromNow(-30, 9, 0),
+      updated_at: nowIso(),
+    },
+  ],
   tracks: [
     {
       id: T1,
@@ -932,6 +986,7 @@ const ID_TABLES = new Set([
   "tracks",
   "lessons",
   "sessions",
+  "events",
   "products",
   "orders",
   "service_cards",
@@ -951,8 +1006,16 @@ function hasActiveAccess(userId: string): boolean {
     (r) => r["user_id"] === userId && r["role"] === "admin",
   );
   if (isAdmin) return true;
-  const sub = (db["subscriptions"] ?? []).find((s) => s["user_id"] === userId);
-  return Boolean(sub && (sub["acesso_manual"] || sub["status"] === "active"));
+  const now = Date.now();
+  return (db["subscriptions"] ?? []).some((sub) => {
+    if (sub["user_id"] !== userId) return false;
+    if (sub["acesso_manual"] === true) return true;
+    if (sub["status"] !== "active" && sub["status"] !== "trialing") return false;
+    const periodEnd = sub["current_period_end"];
+    if (periodEnd === null || periodEnd === undefined) return true;
+    const periodEndMs = Date.parse(String(periodEnd));
+    return !Number.isNaN(periodEndMs) && periodEndMs > now;
+  });
 }
 
 function sampleImageFor(path: string): string {
@@ -1019,6 +1082,7 @@ const CALCULATOR_HTML = `<!doctype html>
 function signedUrlFor(bucket: string, path: string): string {
   if (bucket === "videos") return VIDEO_URL;
   const lower = path.toLowerCase();
+  if (/\.(jpe?g|png|gif|webp)$/.test(lower)) return sampleImageFor(path);
   if (lower.endsWith(".html"))
     return `data:text/html;charset=utf-8,${encodeURIComponent(CALCULATOR_HTML)}`;
   if (lower.endsWith(".pdf"))
@@ -1054,10 +1118,18 @@ function makeRow(table: string, input: Row): Row {
     if (row["position"] === undefined) row["position"] = 1;
   }
   if (table === "sessions" && row["type"] === undefined) row["type"] = "tira_duvidas";
+  if (table === "events") {
+    if (row["description"] === undefined) row["description"] = "";
+    if (row["location"] === undefined) row["location"] = "";
+    if (row["price_cents"] === undefined) row["price_cents"] = 0;
+    if (row["active"] === undefined) row["active"] = true;
+    if (row["cover_url"] === undefined) row["cover_url"] = null;
+  }
   if (table === "products") {
     if (row["active"] === undefined) row["active"] = true;
     if (row["mercadopago_preference_id"] === undefined) row["mercadopago_preference_id"] = null;
-    if (row["mercadopago_member_preference_id"] === undefined) row["mercadopago_member_preference_id"] = null;
+    if (row["mercadopago_member_preference_id"] === undefined)
+      row["mercadopago_member_preference_id"] = null;
     if (row["mercadopago_synced_at"] === undefined) row["mercadopago_synced_at"] = null;
   }
   if (table === "orders" && row["status"] === undefined) row["status"] = "pending";
@@ -1426,6 +1498,14 @@ const functions = {
     const body = options?.body ?? {};
 
     if (name === "create-checkout" || name === "mercadopago-checkout") {
+      if (body["kind"] === "event" && body["eventId"]) {
+        const event = (db["events"] ?? []).find((item) => item["id"] === body["eventId"]);
+        if (!event || event["active"] !== true) {
+          return { data: null, error: new Error("Evento não encontrado.") };
+        }
+        return { data: { url: body["successUrl"] ?? "/eventos?ingresso=ok" }, error: null };
+      }
+
       if (body["kind"] === "product" && body["productId"]) {
         const product = (db["products"] ?? []).find((p) => p["id"] === body["productId"]);
         if (product) {

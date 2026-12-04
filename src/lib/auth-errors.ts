@@ -1,12 +1,22 @@
-export function authErrorMessage(error: { message?: string | undefined; code?: string | undefined } | null | undefined): string {
+export function authErrorMessage(
+  error: { message?: string | undefined; code?: string | undefined } | null | undefined,
+): string {
   const msg = (error?.message ?? "").toLowerCase();
   const code = (error?.code ?? "").toLowerCase();
   if (msg.includes("invalid login credentials")) return "E-mail ou senha incorretos.";
-  if (msg.includes("already registered") || msg.includes("already been registered") || code === "user_already_exists")
+  if (
+    msg.includes("already registered") ||
+    msg.includes("already been registered") ||
+    code === "user_already_exists"
+  )
     return "Este e-mail já está cadastrado. Tente entrar ou recuperar a senha.";
   if (msg.includes("pwned") || msg.includes("weak") || code === "weak_password")
     return "Essa senha é muito comum ou já apareceu em vazamentos. Escolha outra.";
-  if (msg.includes("rate limit") || msg.includes("too many") || msg.includes("over_email_send_rate_limit"))
+  if (
+    msg.includes("rate limit") ||
+    msg.includes("too many") ||
+    msg.includes("over_email_send_rate_limit")
+  )
     return "Muitas tentativas. Aguarde alguns minutos e tente novamente.";
   if (msg.includes("email not confirmed")) return "Confirme seu e-mail antes de entrar.";
   if (msg.includes("signups not allowed") || code === "signup_disabled")

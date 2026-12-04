@@ -49,8 +49,8 @@ function TermsPage() {
       </p>
       <h2>6. Propriedade intelectual</h2>
       <p>
-        Aulas, materiais e marcas pertencem ao Ousados ou a seus licenciantes. Não é permitido gravar
-        ou compartilhar o conteúdo.
+        Aulas, materiais e marcas pertencem ao Ousados ou a seus licenciantes. Não é permitido
+        gravar ou compartilhar o conteúdo.
       </p>
       <h2>7. Contato</h2>
       <p>

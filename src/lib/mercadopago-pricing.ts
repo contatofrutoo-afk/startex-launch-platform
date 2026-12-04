@@ -114,6 +114,13 @@ export function buildSubscriptionCheckoutPayload(
 export const PUBLISHED_APP_URL = "https://startexedu.lovable.app";
 export const SUBSCRIPTION_REASON = "Assinatura Ousados";
 
+function publishedAppUrl(): string {
+  const configured = String(import.meta.env["VITE_PUBLISHED_APP_URL"] ?? "")
+    .trim()
+    .replace(/\/+$/, "");
+  return configured || PUBLISHED_APP_URL;
+}
+
 export type MercadoPagoPendingSubscriptionInput = {
   reason: string;
   priceCents: number;
@@ -147,8 +154,24 @@ export function buildPendingSubscriptionPayload(
 
 /** O Mercado Pago só aceita URLs de retorno https; fora disso usa o site publicado. */
 export function checkoutOrigin(requestOrigin: string | null | undefined): string {
-  const value = String(requestOrigin ?? "").replace(/\/+$/, "");
-  return value.startsWith("https://") ? value : PUBLISHED_APP_URL;
+  const value = String(requestOrigin ?? "")
+    .trim()
+    .replace(/\/+$/, "");
+  if (value.startsWith("https://")) return value;
+  if (import.meta.env.MODE !== "production") {
+    try {
+      const parsed = new URL(value);
+      if (
+        parsed.protocol === "http:" &&
+        (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1")
+      ) {
+        return parsed.origin;
+      }
+    } catch {
+      return publishedAppUrl();
+    }
+  }
+  return publishedAppUrl();
 }
 
 /** Mantém a URL de retorno no mesmo domínio do checkout. */

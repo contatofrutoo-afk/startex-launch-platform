@@ -76,7 +76,15 @@ export function LessonCard({
   );
 }
 
-export function LessonRow({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
+export function LessonRow({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="space-y-3">
       <div className="px-4 sm:px-8">

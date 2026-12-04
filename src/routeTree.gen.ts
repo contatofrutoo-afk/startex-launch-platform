@@ -19,6 +19,7 @@ import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedComunidadeRouteImport } from './routes/_authenticated/comunidade'
+import { Route as AuthenticatedEventosRouteImport } from './routes/_authenticated/eventos'
 import { Route as AuthenticatedLivesRouteImport } from './routes/_authenticated/lives'
 import { Route as AuthenticatedLojaRouteImport } from './routes/_authenticated/loja'
 import { Route as AuthenticatedMarketplaceRouteImport } from './routes/_authenticated/marketplace'
@@ -77,6 +78,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
 const AuthenticatedComunidadeRoute = AuthenticatedComunidadeRouteImport.update({
   id: '/comunidade',
   path: '/comunidade',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedEventosRoute = AuthenticatedEventosRouteImport.update({
+  id: '/eventos',
+  path: '/eventos',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedLivesRoute = AuthenticatedLivesRouteImport.update({
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/termos': typeof TermosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/comunidade': typeof AuthenticatedComunidadeRoute
+  '/eventos': typeof AuthenticatedEventosRoute
   '/lives': typeof AuthenticatedLivesRoute
   '/loja': typeof AuthenticatedLojaRouteWithChildren
   '/marketplace': typeof AuthenticatedMarketplaceRoute
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/termos': typeof TermosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/comunidade': typeof AuthenticatedComunidadeRoute
+  '/eventos': typeof AuthenticatedEventosRoute
   '/lives': typeof AuthenticatedLivesRoute
   '/loja': typeof AuthenticatedLojaRouteWithChildren
   '/marketplace': typeof AuthenticatedMarketplaceRoute
@@ -187,6 +195,7 @@ export interface FileRoutesById {
   '/termos': typeof TermosRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/comunidade': typeof AuthenticatedComunidadeRoute
+  '/_authenticated/eventos': typeof AuthenticatedEventosRoute
   '/_authenticated/lives': typeof AuthenticatedLivesRoute
   '/_authenticated/loja': typeof AuthenticatedLojaRouteWithChildren
   '/_authenticated/marketplace': typeof AuthenticatedMarketplaceRoute
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/admin'
     | '/comunidade'
+    | '/eventos'
     | '/lives'
     | '/loja'
     | '/marketplace'
@@ -231,6 +241,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/admin'
     | '/comunidade'
+    | '/eventos'
     | '/lives'
     | '/loja'
     | '/marketplace'
@@ -253,6 +264,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/_authenticated/admin'
     | '/_authenticated/comunidade'
+    | '/_authenticated/eventos'
     | '/_authenticated/lives'
     | '/_authenticated/loja'
     | '/_authenticated/marketplace'
@@ -350,6 +362,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedComunidadeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/eventos': {
+      id: '/_authenticated/eventos'
+      path: '/eventos'
+      fullPath: '/eventos'
+      preLoaderRoute: typeof AuthenticatedEventosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/lives': {
       id: '/_authenticated/lives'
       path: '/lives'
@@ -437,6 +456,7 @@ const AuthenticatedLojaRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedComunidadeRoute: typeof AuthenticatedComunidadeRoute
+  AuthenticatedEventosRoute: typeof AuthenticatedEventosRoute
   AuthenticatedLivesRoute: typeof AuthenticatedLivesRoute
   AuthenticatedLojaRoute: typeof AuthenticatedLojaRouteWithChildren
   AuthenticatedMarketplaceRoute: typeof AuthenticatedMarketplaceRoute
@@ -449,6 +469,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedComunidadeRoute: AuthenticatedComunidadeRoute,
+  AuthenticatedEventosRoute: AuthenticatedEventosRoute,
   AuthenticatedLivesRoute: AuthenticatedLivesRoute,
   AuthenticatedLojaRoute: AuthenticatedLojaRouteWithChildren,
   AuthenticatedMarketplaceRoute: AuthenticatedMarketplaceRoute,

@@ -19,9 +19,15 @@ export const Route = createFileRoute("/_authenticated/meus-produtos")({
   head: () => ({
     meta: [
       { title: "Meus produtos — Ousados" },
-      { name: "description", content: "Seus ebooks, planilhas e ferramentas comprados no Ousados." },
+      {
+        name: "description",
+        content: "Seus ebooks, planilhas e ferramentas comprados no Ousados.",
+      },
       { property: "og:title", content: "Meus produtos — Ousados" },
-      { property: "og:description", content: "Seus ebooks, planilhas e ferramentas comprados no Ousados." },
+      {
+        property: "og:description",
+        content: "Seus ebooks, planilhas e ferramentas comprados no Ousados.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -37,7 +43,7 @@ function MeusProdutosPage() {
     queryKey: ["my-orders", member.data?.userId],
     enabled: !!member.data?.userId,
     queryFn: async () => {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await supabase
         .from("orders")
         .select("*, product:products(*)")
         .eq("user_id", member.data!.userId)
@@ -56,7 +62,9 @@ function MeusProdutosPage() {
   });
 
   async function baixar(filePath: string) {
-    const { data, error } = await supabase.storage.from("produtos").createSignedUrl(filePath, 60 * 10);
+    const { data, error } = await supabase.storage
+      .from("produtos")
+      .createSignedUrl(filePath, 60 * 10);
     if (error || !data?.signedUrl) {
       toast.error("Não foi possível gerar o link de download. Tente novamente.");
       return;
@@ -65,7 +73,9 @@ function MeusProdutosPage() {
   }
 
   async function abrirFerramenta(filePath: string, name: string) {
-    const { data, error } = await supabase.storage.from("produtos").createSignedUrl(filePath, 60 * 30);
+    const { data, error } = await supabase.storage
+      .from("produtos")
+      .createSignedUrl(filePath, 60 * 30);
     if (error || !data?.signedUrl) {
       toast.error("Não foi possível abrir a ferramenta. Tente novamente.");
       return;
@@ -79,7 +89,8 @@ function MeusProdutosPage() {
     <PageContainer>
       <h1 className="text-3xl font-bold sm:text-4xl">Meus produtos</h1>
       <p className="mt-2 text-muted-foreground">
-        Seus ebooks, planilhas e ferramentas comprados. Links de arquivo são temporários e protegidos.
+        Seus ebooks, planilhas e ferramentas comprados. Links de arquivo são temporários e
+        protegidos.
       </p>
       {search.comprado && (
         <div className="mt-4 rounded-xl border border-primary/40 bg-primary/10 p-4 text-sm">
@@ -97,7 +108,7 @@ function MeusProdutosPage() {
       {ordersQ.isError && (
         <div className="mt-8 rounded-xl border border-destructive/40 bg-card p-5 text-sm">
           Não foi possível carregar seus produtos.{" "}
-          {String((ordersQ.error as any)?.message ?? "").includes("orders")
+          {String(ordersQ.error?.message ?? "").includes("orders")
             ? "A tabela de pedidos/produtos ainda não foi criada no banco (solicite no Lovable)."
             : "Tente novamente."}
         </div>
@@ -107,7 +118,9 @@ function MeusProdutosPage() {
         <div className="mt-8 rounded-2xl border border-dashed border-border bg-surface p-10 text-center">
           <Package className="mx-auto size-8 text-muted-foreground" />
           <p className="mt-3 font-display text-lg font-semibold">Você ainda não comprou produtos</p>
-          <p className="mt-1 text-muted-foreground">Visite a loja para ver ebooks, planilhas e ferramentas.</p>
+          <p className="mt-1 text-muted-foreground">
+            Visite a loja para ver ebooks, planilhas e ferramentas.
+          </p>
           <Button asChild className="mt-4">
             <Link to="/loja">Ir para a loja</Link>
           </Button>
@@ -117,7 +130,7 @@ function MeusProdutosPage() {
       {items.length > 0 && (
         <div className="mt-8 space-y-4">
           {items.map((o) => {
-            const p = o.product as any;
+            const p = o.product;
             if (!p) return null;
             const downloadable = isDownloadableProduct(p.type);
             return (
@@ -127,10 +140,14 @@ function MeusProdutosPage() {
               >
                 <div className="flex items-center gap-4">
                   <div className="size-16 overflow-hidden rounded-lg bg-surface-raised">
-                    {p.cover_url ? <img src={p.cover_url} alt="" className="h-full w-full object-cover" /> : null}
+                    {p.cover_url ? (
+                      <img src={p.cover_url} alt="" className="h-full w-full object-cover" />
+                    ) : null}
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-primary">{productTypeLabel(p.type)}</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+                      {productTypeLabel(p.type)}
+                    </p>
                     <h3 className="font-semibold">{p.name}</h3>
                     <p className="text-sm text-muted-foreground">
                       Comprado em {new Date(o.created_at).toLocaleDateString("pt-BR")}
@@ -139,11 +156,17 @@ function MeusProdutosPage() {
                 </div>
                 <div>
                   {downloadable ? (
-                    <Button onClick={() => p.file_path && baixar(p.file_path)} disabled={!p.file_path}>
+                    <Button
+                      onClick={() => p.file_path && baixar(p.file_path)}
+                      disabled={!p.file_path}
+                    >
                       <Download className="size-4" /> Baixar
                     </Button>
                   ) : (
-                    <Button onClick={() => p.file_path && abrirFerramenta(p.file_path, p.name)} disabled={!p.file_path}>
+                    <Button
+                      onClick={() => p.file_path && abrirFerramenta(p.file_path, p.name)}
+                      disabled={!p.file_path}
+                    >
                       <ExternalLink className="size-4" /> Abrir ferramenta
                     </Button>
                   )}

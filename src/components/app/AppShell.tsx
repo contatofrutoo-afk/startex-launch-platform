@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  CalendarDays,
   Clapperboard,
   LogOut,
   Menu,
@@ -22,6 +23,7 @@ import { supabase } from "@/integrations/supabase/client";
 const NAV = [
   { to: "/trilhas", label: "Trilhas", icon: Clapperboard },
   { to: "/lives", label: "Lives e Hot Seats", icon: Radio },
+  { to: "/eventos", label: "Eventos", icon: CalendarDays },
   { to: "/comunidade", label: "Comunidade", icon: MessagesSquare },
   { to: "/marketplace", label: "Marketplace", icon: Store },
   { to: "/loja", label: "Loja", icon: ShoppingBag },

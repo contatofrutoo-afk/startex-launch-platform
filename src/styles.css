@@ -124,7 +124,11 @@
     color-mix(in oklab, var(--background) 20%, transparent) 100%
   );
   --gradient-fade-bottom: linear-gradient(180deg, transparent 0%, var(--background) 100%);
-  --gradient-card-shade: linear-gradient(180deg, transparent 35%, color-mix(in oklab, var(--background) 92%, transparent) 100%);
+  --gradient-card-shade: linear-gradient(
+    180deg,
+    transparent 35%,
+    color-mix(in oklab, var(--background) 92%, transparent) 100%
+  );
   --shadow-glow: 0 18px 50px -18px color-mix(in oklab, var(--primary) 65%, transparent);
   --shadow-card: 0 20px 40px -20px oklch(0 0 0 / 70%);
 }

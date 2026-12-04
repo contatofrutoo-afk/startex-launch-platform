@@ -10,12 +10,20 @@ import { supabase } from "@/integrations/supabase/client";
 import { resolveStorageUrl } from "@/lib/storage";
 import { formatBRL } from "@/lib/format";
 import { useMember } from "@/hooks/use-member";
-import { effectivePriceCents, isDownloadableProduct, productTypeLabel, type Product } from "@/lib/products";
+import {
+  effectivePriceCents,
+  isDownloadableProduct,
+  productTypeLabel,
+  type Product,
+} from "@/lib/products";
 import { getPaymentAdapter } from "@/lib/payments";
 
 export const Route = createFileRoute("/_authenticated/loja/$slug")({
   head: () => ({
-    meta: [{ title: "Produto — Ousados" }, { name: "description", content: "Detalhes do produto na loja Ousados." }],
+    meta: [
+      { title: "Produto — Ousados" },
+      { name: "description", content: "Detalhes do produto na loja Ousados." },
+    ],
   }),
   component: ProdutoPage,
 });
@@ -27,7 +35,7 @@ function ProdutoPage() {
   const q = useQuery({
     queryKey: ["product", slug],
     queryFn: async () => {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await supabase
         .from("products")
         .select("*")
         .eq("slug", slug)
@@ -46,7 +54,7 @@ function ProdutoPage() {
     queryKey: ["order-owned", slug, member.data?.userId],
     enabled: !!member.data?.userId && !!q.data?.id,
     queryFn: async () => {
-      const { data } = await (supabase as any)
+      const { data } = await supabase
         .from("orders")
         .select("id,status")
         .eq("user_id", member.data!.userId)
@@ -59,6 +67,11 @@ function ProdutoPage() {
 
   async function buy() {
     if (!q.data) return;
+    const userId = member.data?.userId;
+    if (!userId) {
+      toast.error("Entre na sua conta para comprar.");
+      return;
+    }
     setBuying(true);
     try {
       const adapter = getPaymentAdapter();
@@ -71,10 +84,10 @@ function ProdutoPage() {
       if ("unavailable" in res) {
         toast.info(res.message);
         // fallback: registra intenção pendente para tratamento manual, se a tabela existir
-        await (supabase as any)
+        await supabase
           .from("orders")
           .insert({
-            user_id: member.data?.userId,
+            user_id: userId,
             product_id: q.data.id,
             status: "pending",
             provider: "manual",
@@ -113,12 +126,16 @@ function ProdutoPage() {
   const p = q.data;
   const hasSub = member.data?.hasAccess ?? false;
   const price = effectivePriceCents(p, hasSub);
-  const promo = hasSub && typeof p.member_price_cents === "number" && p.member_price_cents < p.price_cents;
+  const promo =
+    hasSub && typeof p.member_price_cents === "number" && p.member_price_cents < p.price_cents;
   const owned = ownedQ.data === true;
 
   return (
     <PageContainer>
-      <Link to="/loja" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <Link
+        to="/loja"
+        className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+      >
         <ArrowLeft className="size-4" /> Loja
       </Link>
       <div className="grid gap-8 lg:grid-cols-[1fr_420px]">
@@ -132,18 +149,26 @@ function ProdutoPage() {
               </div>
             )}
           </div>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-primary">{productTypeLabel(p.type)}</p>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-primary">
+            {productTypeLabel(p.type)}
+          </p>
           <h1 className="mt-1 text-3xl font-bold">{p.name}</h1>
           {p.description && (
-            <div className="prose prose-invert mt-4 max-w-none whitespace-pre-line text-muted-foreground">{p.description}</div>
+            <div className="prose prose-invert mt-4 max-w-none whitespace-pre-line text-muted-foreground">
+              {p.description}
+            </div>
           )}
         </div>
         <aside className="h-fit rounded-2xl border border-border bg-card p-6">
           <div className="flex items-baseline gap-2">
             <span className="text-3xl font-extrabold">{formatBRL(price)}</span>
-            {promo && <span className="text-muted-foreground line-through">{formatBRL(p.price_cents)}</span>}
+            {promo && (
+              <span className="text-muted-foreground line-through">{formatBRL(p.price_cents)}</span>
+            )}
           </div>
-          {promo && <p className="mt-1 text-sm font-medium text-primary">Preço especial para assinantes</p>}
+          {promo && (
+            <p className="mt-1 text-sm font-medium text-primary">Preço especial para assinantes</p>
+          )}
           <p className="mt-2 text-sm text-muted-foreground">
             {isDownloadableProduct(p.type)
               ? "Entrega: arquivo para download após a compra."
@@ -156,7 +181,12 @@ function ProdutoPage() {
               </Link>
             </Button>
           ) : (
-            <Button className="mt-6 w-full" variant="hero" onClick={buy} disabled={buying || !member.data}>
+            <Button
+              className="mt-6 w-full"
+              variant="hero"
+              onClick={buy}
+              disabled={buying || !member.data}
+            >
               <ShoppingCart className="size-4" /> {buying ? "Iniciando..." : "Comprar"}
             </Button>
           )}
@@ -167,7 +197,8 @@ function ProdutoPage() {
             </p>
           )}
           <p className="mt-4 text-xs text-muted-foreground">
-            Pagamentos via Mercado Pago quando configurado. Compre e receba o acesso ao item em Meus produtos.
+            Pagamentos via Mercado Pago quando configurado. Compre e receba o acesso ao item em Meus
+            produtos.
           </p>
         </aside>
       </div>

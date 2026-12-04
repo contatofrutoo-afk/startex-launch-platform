@@ -5,8 +5,9 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { checkoutOrigin, sameOriginUrl } from "@/lib/mercadopago-pricing";
 
 const checkoutInput = z.object({
-  kind: z.enum(["subscription", "product"]),
+  kind: z.enum(["subscription", "product", "event"]),
   productId: z.string().uuid().optional(),
+  eventId: z.string().uuid().optional(),
   successUrl: z.string().max(500).optional(),
   cancelUrl: z.string().max(500).optional(),
 });
@@ -42,13 +43,26 @@ export const createMercadoPagoCheckout = createServerFn({ method: "POST" })
         return { url };
       }
 
+      if (data.kind === "event") {
+        if (!data.eventId) return { error: "Evento não informado." };
+        const url = await mp.createEventCheckout({
+          admin: supabaseAdmin,
+          settings,
+          userId: context.userId,
+          eventId: data.eventId,
+          successUrl: sameOriginUrl(data.successUrl, "/eventos?ingresso=ok", origin),
+          cancelUrl: sameOriginUrl(data.cancelUrl, "/eventos", origin),
+        });
+        return { url };
+      }
+
       if (!data.productId) return { error: "Produto não informado." };
       const url = await mp.createProductCheckout({
         admin: supabaseAdmin,
         settings,
         userId: context.userId,
         productId: data.productId,
-        successUrl: sameOriginUrl(data.successUrl, "/meus-produtos?compra=ok", origin),
+        successUrl: sameOriginUrl(data.successUrl, "/meus-produtos?comprado=1", origin),
         cancelUrl: sameOriginUrl(data.cancelUrl, "/loja", origin),
       });
       return { url };
@@ -80,7 +94,13 @@ export const syncMercadoPago = createServerFn({ method: "POST" })
       _user_id: context.userId,
       _role: "admin",
     });
-    if (isAdmin !== true) return { ok: false, products: 0, subscription: false, error: "Acesso restrito a administradores." };
+    if (isAdmin !== true)
+      return {
+        ok: false,
+        products: 0,
+        subscription: false,
+        error: "Acesso restrito a administradores.",
+      };
     try {
       const mp = await import("@/lib/mercadopago.server");
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

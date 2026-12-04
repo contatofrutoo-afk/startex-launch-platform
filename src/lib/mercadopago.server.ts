@@ -176,6 +176,42 @@ export async function createProductCheckout(input: {
   return pickCheckoutUrl(res);
 }
 
+export async function createEventCheckout(input: {
+  admin: Admin;
+  settings: MercadoPagoSettings;
+  userId: string;
+  eventId: string;
+  successUrl: string;
+  cancelUrl: string;
+}): Promise<string> {
+  const { data: event, error } = await input.admin
+    .from("events")
+    .select("id, title, description, price_cents, active")
+    .eq("id", input.eventId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!event || !event.active) throw new MercadoPagoError("Evento não encontrado.", 404);
+
+  const payload = buildProductPreference({
+    productId: `event-${event.id}`,
+    title: event.title,
+    description: event.description,
+    priceCents: event.price_cents,
+    externalReference: `event:${event.id}:user:${input.userId}`,
+    notificationUrl: input.settings.notificationUrl,
+    statementDescriptor: input.settings.statementDescriptor,
+    successUrl: input.successUrl,
+    cancelUrl: input.cancelUrl,
+  });
+  const res = await mpRequest<CheckoutResponse>(
+    input.settings.accessToken,
+    "/checkout/preferences",
+    "POST",
+    payload,
+  );
+  return pickCheckoutUrl(res);
+}
+
 /** Mantém um plano de referência no Mercado Pago com o preço atual da assinatura. */
 export async function syncSubscriptionPlan(
   admin: Admin,
