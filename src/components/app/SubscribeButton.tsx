@@ -35,16 +35,16 @@ export function SubscribeButton({ size = "default", className, label }: Subscrib
       <Dialog open={unavailable} onOpenChange={setUnavailable}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Assinatura Startex — {price}/mês</DialogTitle>
+            <DialogTitle>Assinatura Ousados — {price}/mês</DialogTitle>
             <DialogDescription>
               {message ??
                 "O pagamento via Mercado Pago não está disponível neste momento."}{" "}
-              Tente novamente em instantes ou fale com a equipe Startex para liberação manual.
+              Tente novamente em instantes ou fale com a equipe Ousados para liberação manual.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button asChild variant="outline">
-              <a href="mailto:contato@startex.com.br?subject=Quero%20assinar%20a%20Startex">
+              <a href="mailto:contato@startex.com.br?subject=Quero%20assinar%20a%20Ousados">
                 Falar com a equipe
               </a>
             </Button>

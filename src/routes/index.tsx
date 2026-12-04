@@ -29,16 +29,16 @@ const PRICE = formatBRL(SUBSCRIPTION_PRICE_CENTS, { compact: true });
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `Startex — Área de membros para empreendedores | ${PRICE}/mês` },
+      { title: `Ousados — Para quem ousa ser diferente | ${PRICE}/mês` },
       {
         name: "description",
-        content: `Aulas gravadas, lives de tira-dúvidas, Hot Seats, aulas especiais e loja de ferramentas para pequenos negócios e MEIs. Assinatura de ${PRICE} por mês.`,
+        content: `Um movimento para impulsionar, motivar e conectar empreendedores que não aceitam viver na média. Assinatura de ${PRICE} por mês.`,
       },
-      { property: "og:title", content: "Startex — Network de Empreendedores" },
+      { property: "og:title", content: "Ousados — Comunidade de Empreendedores" },
       {
         property: "og:description",
         content:
-          "Aulas gravadas, lives, Hot Seats e ferramentas práticas para donos de pequenos negócios e MEIs.",
+          "Um movimento para impulsionar, motivar e conectar empreendedores que não aceitam viver na média.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -78,6 +78,37 @@ const STEPS = (price: string) => [
     title: "Comece a assistir",
     text: "Acesse as trilhas, a agenda de lives e a loja.",
   },
+];
+
+const PILLARS = [
+  { title: "Impulsionar", text: "Empurramos empreendedores para o próximo nível, com pressão positiva e repertório." },
+  { title: "Motivar", text: "Energia, referência e prova social de quem também está construindo na prática." },
+  { title: "Conectar", text: "As pessoas certas, na mesma mesa, com a mesma ambição de crescer." },
+  { title: "Gerar negócios", text: "Conexão que vira parceria, indicação, contrato e resultado real." },
+];
+
+const VALUES = [
+  { title: "Inovadora", text: "Não tem medo de propor ideias novas, quebrar padrões ou pensar diferente do senso comum." },
+  { title: "Destemida", text: "Enfrenta desafios, assume riscos calculados e age apesar do medo para alcançar seus objetivos." },
+  { title: "Autêntica", text: "Fiel aos próprios instintos e vontades, sem se importar excessivamente com a opinião alheia." },
+];
+
+const MANIFESTO = [
+  "não aceitamos a média.",
+  "sonhamos grande, mesmo quando ninguém acredita.",
+  "questionamos o que todo mundo repete.",
+  "sentimos o medo — e agimos mesmo assim.",
+  "corremos riscos calculados, nunca riscos covardes.",
+  "somos autênticos: ninguém constrói algo único copiando.",
+  "crescemos juntos, porque ninguém chega longe sozinho.",
+];
+
+const PROFILE = [
+  "Você sonha maior do que o ambiente ao seu redor permite.",
+  "Você prefere tentar e errar a nunca ter tentado.",
+  "Você não precisa de aprovação para seguir seu instinto.",
+  "Você sabe que as relações certas aceleram resultados.",
+  "Você contribui tanto quanto quer receber.",
 ];
 
 const INCLUDED = [
@@ -133,18 +164,17 @@ function SalesPage() {
         <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 md:pb-0">
           <div className="max-w-2xl space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-              Área de membros para empreendedores
+              Movimento de empreendedores
             </span>
             <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
-              Organize e faça o seu negócio <span className="text-gradient-brand">crescer</span>, no
-              seu ritmo.
+              Para quem ousa ser <span className="text-gradient-brand">diferente</span>.
             </h1>
             <p className="max-w-xl text-lg text-muted-foreground">
-              Aulas gravadas, lives de tira-dúvidas, Hot Seats e ferramentas práticas para donos de
-              pequenos negócios e MEIs — tudo em um só lugar.
+              Um movimento para impulsionar, motivar e conectar empreendedores que não aceitam viver
+              na média.
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <SubscribeButton size="lg" label="Quero entrar" />
+              <SubscribeButton size="lg" label="Quero fazer parte" />
               <span className="text-sm text-muted-foreground">
                 {price}/mês · cancele quando quiser
               </span>
@@ -153,9 +183,76 @@ function SalesPage() {
         </div>
       </section>
 
+      {/* Problem */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary">O problema</p>
+        <h2 className="mt-3 max-w-3xl text-3xl font-bold sm:text-5xl">A média é confortável.</h2>
+        <p className="mt-3 max-w-3xl text-xl font-semibold text-muted-foreground sm:text-2xl">
+          E é por isso que ela não leva ninguém longe.
+        </p>
+        <p className="mt-6 max-w-2xl text-muted-foreground">
+          Seguir o roteiro é seguro. Repetir o que todo mundo faz é aceito. Mas nenhum negócio
+          relevante nasceu de quem só fez o que já estava aprovado.
+        </p>
+      </section>
+
+      {/* Pillars */}
+      <section className="border-y border-border bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+          <h2 className="text-3xl font-bold sm:text-4xl">Um movimento. Não uma plateia.</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PILLARS.map(({ title, text }, i) => (
+              <article key={title} className="rounded-2xl border border-border bg-card p-6 shadow-card">
+                <span className="font-display text-3xl font-extrabold text-primary">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-10 text-lg font-semibold">
+            Quando as pessoas certas se encontram, os negócios acontecem.
+          </p>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <h2 className="max-w-3xl text-3xl font-bold sm:text-4xl">
+          Ousado não é quem não sente medo. <span className="text-primary">É quem age apesar dele.</span>
+        </h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {VALUES.map(({ title, text }, i) => (
+            <article key={title} className="border-l-2 border-primary pl-5">
+              <span className="text-sm font-semibold text-primary">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-1 text-xl font-semibold">{title}</h3>
+              <p className="mt-2 text-muted-foreground">{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Manifesto */}
+      <section className="border-y border-border bg-surface">
+        <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Manifesto</p>
+          <h2 className="mt-3 text-3xl font-bold sm:text-5xl">
+            <span className="text-primary">Nós</span> somos Ousados.
+          </h2>
+          <ul className="mt-8 space-y-3 text-lg">
+            {MANIFESTO.map((t) => (
+              <li key={t}>
+                <strong className="text-primary">Nós</strong> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Features */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="text-3xl font-bold sm:text-4xl">O que você terá dentro da plataforma</h2>
+        <h2 className="text-3xl font-bold sm:text-4xl">O que você encontra dentro do Ousados</h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <article
@@ -196,14 +293,20 @@ function SalesPage() {
       </section>
 
       {/* For whom */}
+      <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary">Para quem é</p>
+        <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Não é para todos.</h2>
+      </div>
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-20 sm:px-6 md:grid-cols-2">
         <div className="rounded-2xl border border-success/30 bg-card p-8">
-          <h2 className="text-2xl font-bold">Para quem é</h2>
+          <h2 className="text-2xl font-bold">Ousados É</h2>
           <ul className="mt-6 space-y-3">
             {[
-              "Donos de pequenos negócios que querem organizar a gestão",
-              "MEIs que estão começando ou querem dar o próximo passo",
-              "Quem prefere aprender com exemplos práticos e tirar dúvidas ao vivo",
+              "Movimento de gente que faz",
+              "Conexões que viram negócios",
+              "Provocação positiva para crescer",
+              "Autenticidade, sem máscara",
+              "Ganha-ganha e generosidade",
             ].map((t) => (
               <li key={t} className="flex gap-3">
                 <Check className="mt-0.5 size-5 shrink-0 text-success" /> <span>{t}</span>
@@ -212,15 +315,32 @@ function SalesPage() {
           </ul>
         </div>
         <div className="rounded-2xl border border-destructive/30 bg-card p-8">
-          <h2 className="text-2xl font-bold">Para quem não é</h2>
+          <h2 className="text-2xl font-bold">Ousados NÃO é</h2>
           <ul className="mt-6 space-y-3">
             {[
-              "Quem procura promessa de dinheiro rápido ou garantido",
-              "Quem não pretende dedicar tempo para aplicar o que aprende",
-              "Grandes empresas em busca de consultoria personalizada",
+              "Networking raso de cartão trocado",
+              "Evento motivacional que acaba no dia seguinte",
+              "Espaço para quem só observa",
+              "Ambiente de quem vive da opinião alheia",
+              "Clube de quem se contenta com a média",
             ].map((t) => (
               <li key={t} className="flex gap-3">
                 <X className="mt-0.5 size-5 shrink-0 text-destructive" /> <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Profile */}
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div className="rounded-3xl border border-border bg-surface p-8 sm:p-10">
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">O perfil</p>
+          <h2 className="mt-3 text-2xl font-bold sm:text-3xl">Esse movimento é para você, se...</h2>
+          <ul className="mt-6 grid gap-3 md:grid-cols-2">
+            {PROFILE.map((t) => (
+              <li key={t} className="flex gap-3">
+                <Check className="mt-0.5 size-5 shrink-0 text-primary" /> <span>{t}</span>
               </li>
             ))}
           </ul>
@@ -232,7 +352,7 @@ function SalesPage() {
         <div className="relative mx-auto max-w-lg overflow-hidden rounded-3xl border border-primary/40 bg-card p-8 shadow-glow sm:p-10">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-brand" />
           <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-            Assinatura Startex
+            Assinatura Ousados
           </p>
           <p className="mt-4 font-display text-5xl font-extrabold">
             {price} <span className="text-lg font-medium text-muted-foreground">por mês</span>
@@ -274,13 +394,12 @@ function SalesPage() {
       {/* Final CTA */}
       <section className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
         <h2 className="mx-auto max-w-2xl text-3xl font-bold sm:text-4xl">
-          Pronto para aprender com quem também empreende?
+          A média já tem gente demais. <span className="text-primary">Falta quem ouse.</span>
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-          Crie sua conta agora e conheça as trilhas. Algumas aulas de amostra são liberadas para
-          todos os cadastrados.
+          Faça parte do Ousados. O próximo passo é seu.
         </p>
-        <SubscribeButton size="lg" className="mt-8" label="Quero entrar" />
+        <SubscribeButton size="lg" className="mt-8" label="Quero fazer parte do movimento" />
       </section>
 
       <SiteFooter />

@@ -84,7 +84,7 @@ export function communityMessagesKey(threadId: string | null) {
 }
 
 export function communityDisplayName(profile: CommunityProfile | null | undefined): string {
-  return profile?.nome?.trim() || "Membro Startex";
+  return profile?.nome?.trim() || "Membro Ousados";
 }
 
 export function initials(name: string | null | undefined): string {
@@ -108,7 +108,7 @@ export function profileLocation(profile: CommunityProfile | null | undefined): s
 function toProfile(row: DbRow): CommunityProfile {
   return {
     id: String(row["id"]),
-    nome: String(row["nome"] ?? "").trim() || "Membro Startex",
+    nome: String(row["nome"] ?? "").trim() || "Membro Ousados",
     avatar_url: row["avatar_url"] ? String(row["avatar_url"]) : null,
     cidade: String(row["cidade"] ?? ""),
     estado: String(row["estado"] ?? ""),

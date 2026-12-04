@@ -14,10 +14,10 @@ import { sessionTypeLabel, type LiveSession } from "@/lib/sessions";
 export const Route = createFileRoute("/_authenticated/lives")({
   head: () => ({
     meta: [
-      { title: "Lives e Hot Seats — Startex" },
-      { name: "description", content: "Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais da Startex." },
-      { property: "og:title", content: "Lives e Hot Seats — Startex" },
-      { property: "og:description", content: "Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais da Startex." },
+      { title: "Lives e Hot Seats — Ousados" },
+      { name: "description", content: "Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais do Ousados." },
+      { property: "og:title", content: "Lives e Hot Seats — Ousados" },
+      { property: "og:description", content: "Agenda de lives de tira-dúvidas, Hot Seats e aulas especiais do Ousados." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -80,15 +80,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Startex — Network de Empreendedores" },
+      { title: "Ousados — Comunidade de Empreendedores" },
       {
         name: "description",
         content:
-          "Área de membros Startex: aulas gravadas, lives de tira-dúvidas, Hot Seats e ferramentas para pequenos negócios.",
+          "Área de membros Ousados: aulas gravadas, lives de tira-dúvidas, Hot Seats e ferramentas para pequenos negócios.",
       },
-      { name: "author", content: "Startex" },
+      { name: "author", content: "Ousados" },
       { name: "theme-color", content: "#0e162c" },
-      { property: "og:site_name", content: "Startex" },
+      { property: "og:site_name", content: "Ousados" },
       { property: "og:locale", content: "pt_BR" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

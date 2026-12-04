@@ -47,13 +47,13 @@ describe("payment settings", () => {
       sandbox: true,
       publicKey: "  TEST-key  ",
       siteId: " mlb ",
-      statementDescriptor: " Startex ",
+      statementDescriptor: " Ousados ",
     });
 
     expect(row["sandbox"]).toBe(false);
     expect(row["public_key"]).toBe("TEST-key");
     expect(row["site_id"]).toBe("MLB");
-    expect(row["statement_descriptor"]).toBe("Startex");
+    expect(row["statement_descriptor"]).toBe("Ousados");
     expect(row["subscription_price_cents"]).toBe(29700);
     expect(row["provider"]).toBe("mercadopago");
   });

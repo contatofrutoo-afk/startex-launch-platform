@@ -25,7 +25,7 @@ describe("mercado pago price sync", () => {
       priceCents: 4990,
       externalReference: "product:prod-1",
       notificationUrl: "https://app.supabase.co/functions/v1/mercadopago-webhook",
-      statementDescriptor: "STARTEX",
+      statementDescriptor: "OUSADOS",
       successUrl: "https://startex.com.br/meus-produtos?compra=ok",
       cancelUrl: "https://startex.com.br/loja",
     }) as {
@@ -42,7 +42,7 @@ describe("mercado pago price sync", () => {
 
   it("builds the subscription plan update with the monthly amount", () => {
     const payload = buildSubscriptionPlanPayload({
-      reason: "Assinatura Startex",
+      reason: "Assinatura Ousados",
       priceCents: 29700,
       backUrl: "https://startex.com.br/trilhas?assinatura=ok",
     }) as {
@@ -61,7 +61,7 @@ describe("mercado pago price sync", () => {
   it("monta o checkout da assinatura com plano, pagador e referência do usuário", () => {
     const payload = buildSubscriptionCheckoutPayload({
       planId: "plan-123",
-      reason: "Assinatura Startex",
+      reason: "Assinatura Ousados",
       payerEmail: "aluno@exemplo.com",
       payerName: "Maria Silva",
       externalReference: "subscription:user-123",
@@ -89,7 +89,7 @@ describe("mercado pago price sync", () => {
 
     const payload = buildSubscriptionCheckoutPayload({
       planId: "plan-123",
-      reason: "Assinatura Startex",
+      reason: "Assinatura Ousados",
       payerEmail: null,
       backUrl: "https://startex.com.br/trilhas?assinatura=ok",
       externalReference: "subscription:user-123",
@@ -124,10 +124,10 @@ import {
   parseSignatureHeader,
 } from "@/lib/mercadopago-pricing";
 
-describe("checkout da assinatura Startex", () => {
+describe("checkout da assinatura Ousados", () => {
   it("cobra R$ 297 por mês em reais, vinculado ao aluno", () => {
     const payload = buildPendingSubscriptionPayload({
-      reason: "Assinatura Startex",
+      reason: "Assinatura Ousados",
       priceCents: 29700,
       payerEmail: "aluno@exemplo.com",
       externalReference: "subscription:user-1",
@@ -175,7 +175,7 @@ describe("assinatura em modo teste", () => {
       priceCents: 29700,
       externalReference: "subscription:user-1",
       notificationUrl: "https://startexedu.lovable.app/api/public/mercadopago-webhook",
-      statementDescriptor: "STARTEX",
+      statementDescriptor: "OUSADOS",
       successUrl: "https://startexedu.lovable.app/trilhas?assinatura=ok",
       cancelUrl: "https://startexedu.lovable.app/minha-conta",
     }) as { items: Array<{ unit_price: number; currency_id: string }>; external_reference: string };

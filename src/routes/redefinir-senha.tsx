@@ -13,10 +13,10 @@ import { authErrorMessage } from "@/lib/auth-errors";
 export const Route = createFileRoute("/redefinir-senha")({
   head: () => ({
     meta: [
-      { title: "Nova senha — Startex" },
-      { name: "description", content: "Defina uma nova senha para sua conta Startex." },
-      { property: "og:title", content: "Nova senha — Startex" },
-      { property: "og:description", content: "Defina uma nova senha para sua conta Startex." },
+      { title: "Nova senha — Ousados" },
+      { name: "description", content: "Defina uma nova senha para sua conta Ousados." },
+      { property: "og:title", content: "Nova senha — Ousados" },
+      { property: "og:description", content: "Defina uma nova senha para sua conta Ousados." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

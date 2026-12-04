@@ -174,7 +174,7 @@ export function CreateServiceCardDialog({ open, onOpenChange, member, existingCa
         <DialogHeader>
           <DialogTitle>{existingCard ? "Editar meu card" : "Criar meu card"}</DialogTitle>
           <DialogDescription>
-            Apresente seu serviço ou produto para as demais membros da comunidade Startex.
+            Apresente seu serviço ou produto para as demais membros da comunidade Ousados.
           </DialogDescription>
         </DialogHeader>
 

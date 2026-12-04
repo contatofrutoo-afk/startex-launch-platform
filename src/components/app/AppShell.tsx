@@ -56,7 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
       <header className="sticky top-0 z-40 border-b border-border/50 bg-background/85 backdrop-blur-lg">
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-8">
-          <Link to="/trilhas" aria-label="Startex — trilhas">
+          <Link to="/trilhas" aria-label="Ousados — trilhas">
             <Logo className="h-7 sm:h-8" />
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
@@ -88,7 +88,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     className={linkClass}
                     activeProps={{ className: "bg-secondary text-foreground" }}
                   >
-                    <ShieldCheck className="size-5 text-brand-blue" /> Admin
+                    <ShieldCheck className="size-5 text-primary" /> Admin
                   </Link>
                 )}
                 <button onClick={handleSignOut} className={linkClass}>

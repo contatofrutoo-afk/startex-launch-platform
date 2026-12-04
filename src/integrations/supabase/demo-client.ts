@@ -352,7 +352,7 @@ const db: Record<string, Row[]> = {
     {
       id: L1,
       track_id: T1,
-      title: "Boas-vindas ao Startex",
+      title: "Boas-vindas ao Ousados",
       description: "Uma visão geral da plataforma e do caminho que você vai percorrer.",
       position: 1,
       published: true,
@@ -760,7 +760,7 @@ const db: Record<string, Row[]> = {
       subscription_plan_id: "",
       subscription_price_cents: 29700,
       pix_key: "",
-      statement_descriptor: "STARTEX",
+      statement_descriptor: "OUSADOS",
       notification_url: "",
       created_at: minutesAgo(60),
       updated_at: minutesAgo(60),
@@ -798,7 +798,7 @@ const db: Record<string, Row[]> = {
     {
       id: CT4,
       title: "Conquistas e novidades",
-      description: "Celebre suas vitórias e acompanhe as novidades da Startex.",
+      description: "Celebre suas vitórias e acompanhe as novidades do Ousados.",
       is_private: false,
       created_by: null,
       created_at: dateFromNow(-1, 8, 0),
@@ -966,7 +966,7 @@ const CALCULATOR_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Calculadora de precificação - Startex</title>
+<title>Calculadora de precificação - Ousados</title>
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; font-family: system-ui, sans-serif; background: #0e162c; color: #e8eefc; padding: 24px; }
@@ -1096,7 +1096,7 @@ function makeRow(table: string, input: Row): Row {
     if (row["subscription_plan_id"] === undefined) row["subscription_plan_id"] = "";
     if (row["subscription_price_cents"] === undefined) row["subscription_price_cents"] = 29700;
     if (row["pix_key"] === undefined) row["pix_key"] = "";
-    if (row["statement_descriptor"] === undefined) row["statement_descriptor"] = "STARTEX";
+    if (row["statement_descriptor"] === undefined) row["statement_descriptor"] = "OUSADOS";
     if (row["notification_url"] === undefined) row["notification_url"] = "";
   }
   if (table === "community_threads") {
@@ -1131,7 +1131,7 @@ function tableRows(name: string): Row[] {
         const profile = profiles.find((candidate) => candidate["id"] === card["user_id"]);
         return {
           ...card,
-          nome: card["nome"] || profile?.["nome"] || "Membro Startex",
+          nome: card["nome"] || profile?.["nome"] || "Membro Ousados",
           cidade: card["cidade"] || profile?.["cidade"] || "",
           estado: card["estado"] || profile?.["estado"] || "",
           avatar_url: card["avatar_url"] || profile?.["avatar_url"] || null,
@@ -1606,6 +1606,6 @@ export const supabase = {
 
 if (typeof window !== "undefined") {
   console.info(
-    "[Startex demo] Cliente Supabase simulado ativo. Dados fictícios — nenhuma chamada ao backend real.",
+    "[Ousados demo] Cliente Supabase simulado ativo. Dados fictícios — nenhuma chamada ao backend real.",
   );
 }

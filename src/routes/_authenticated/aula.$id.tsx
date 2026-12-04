@@ -15,10 +15,10 @@ import { formatDuration } from "@/lib/format";
 export const Route = createFileRoute("/_authenticated/aula/$id")({
   head: () => ({
     meta: [
-      { title: "Aula — Startex" },
-      { name: "description", content: "Assista à aula na área de membros Startex." },
-      { property: "og:title", content: "Aula — Startex" },
-      { property: "og:description", content: "Aula da área de membros Startex." },
+      { title: "Aula — Ousados" },
+      { name: "description", content: "Assista à aula na área de membros Ousados." },
+      { property: "og:title", content: "Aula — Ousados" },
+      { property: "og:description", content: "Aula da área de membros Ousados." },
       { property: "og:type", content: "video.other" },
       { name: "twitter:card", content: "summary" },
     ],

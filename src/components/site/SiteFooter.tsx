@@ -31,7 +31,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Startex. Todos os direitos reservados.
+        © {new Date().getFullYear()} Ousados. Todos os direitos reservados.
       </div>
     </footer>
   );

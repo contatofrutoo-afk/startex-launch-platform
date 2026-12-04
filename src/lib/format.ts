@@ -1,4 +1,4 @@
-/** Mensalidade da assinatura Startex, em centavos de R$. */
+/** Mensalidade da assinatura Ousados, em centavos de R$. */
 export const SUBSCRIPTION_PRICE_CENTS = 29700;
 
 export const TIME_ZONE = "America/Sao_Paulo";

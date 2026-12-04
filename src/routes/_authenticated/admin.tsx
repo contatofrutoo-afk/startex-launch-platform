@@ -51,8 +51,8 @@ import { youtubeThumbnail } from "@/lib/lessons";
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
-      { title: "Admin - Startex" },
-      { name: "description", content: "Painel administrativo da plataforma Startex." },
+      { title: "Admin - Ousados" },
+      { name: "description", content: "Painel administrativo da plataforma Ousados." },
       { name: "robots", content: "noindex" },
     ],
   }),

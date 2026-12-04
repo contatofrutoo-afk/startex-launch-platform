@@ -98,7 +98,7 @@ function toCard(value: unknown): ServiceCard {
   return {
     id: asText(row["id"]),
     user_id: asText(row["user_id"]),
-    nome: asText(row["nome"]).trim() || "Membro Startex",
+    nome: asText(row["nome"]).trim() || "Membro Ousados",
     cidade: asText(row["cidade"]),
     estado: asText(row["estado"]),
     servico: asText(row["servico"]),

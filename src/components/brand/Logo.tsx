@@ -1,6 +1,13 @@
-import horizontal from "@/assets/startex-logo-horizontal.png.asset.json";
-import stacked from "@/assets/startex-logo-light.png.asset.json";
+import icon from "@/assets/ousados-logo-icon.png.asset.json";
 import { cn } from "@/lib/utils";
+
+function Wordmark({ className }: { className?: string }) {
+  return (
+    <span className={cn("font-display font-extrabold lowercase leading-none tracking-tight text-foreground", className)}>
+      ousados<span className="text-primary">.</span>
+    </span>
+  );
+}
 
 export function Logo({
   variant = "horizontal",
@@ -11,22 +18,27 @@ export function Logo({
 }) {
   if (variant === "stacked") {
     return (
-      <img
-        src={stacked.url}
-        alt="Startex — Network de Empreendedores"
-        width={324}
-        height={228}
-        className={cn("h-auto w-40", className)}
-      />
+      <span
+        role="img"
+        aria-label="Ousados — Comunidade de Empreendedores"
+        className={cn("inline-flex w-48 flex-col items-center gap-3", className)}
+      >
+        <img src={icon.url} alt="" width={274} height={314} className="h-20 w-auto" />
+        <Wordmark className="text-4xl" />
+        <span className="text-[0.6rem] font-medium uppercase tracking-[0.3em] text-foreground/80">
+          Comunidade de Empreendedores
+        </span>
+      </span>
     );
   }
   return (
-    <img
-      src={horizontal.url}
-      alt="Startex — Network de Empreendedores"
-      width={477}
-      height={93}
-      className={cn("h-9 w-auto", className)}
-    />
+    <span
+      role="img"
+      aria-label="Ousados — Comunidade de Empreendedores"
+      className={cn("inline-flex h-9 items-center gap-2", className)}
+    >
+      <img src={icon.url} alt="" width={274} height={314} className="h-full w-auto" />
+      <Wordmark className="text-2xl" />
+    </span>
   );
 }

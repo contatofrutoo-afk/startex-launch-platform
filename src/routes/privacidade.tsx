@@ -4,10 +4,10 @@ import { LegalPage } from "@/components/site/LegalPage";
 export const Route = createFileRoute("/privacidade")({
   head: () => ({
     meta: [
-      { title: "Política de Privacidade — Startex" },
-      { name: "description", content: "Como a Startex trata os seus dados pessoais, conforme a LGPD." },
-      { property: "og:title", content: "Política de Privacidade — Startex" },
-      { property: "og:description", content: "Como a Startex trata os seus dados pessoais." },
+      { title: "Política de Privacidade — Ousados" },
+      { name: "description", content: "Como o Ousados trata os seus dados pessoais, conforme a LGPD." },
+      { property: "og:title", content: "Política de Privacidade — Ousados" },
+      { property: "og:description", content: "Como o Ousados trata os seus dados pessoais." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/privacidade")({
   component: () => (
     <LegalPage title="Política de Privacidade" updated="16/11/2026">
       <p>
-        Esta política explica como a Startex trata os seus dados pessoais, de acordo com a Lei Geral
+        Esta política explica como o Ousados trata os seus dados pessoais, de acordo com a Lei Geral
         de Proteção de Dados (Lei nº 13.709/2018).
       </p>
       <h2>Dados que coletamos</h2>

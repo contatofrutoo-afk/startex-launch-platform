@@ -16,9 +16,9 @@ export const Route = createFileRoute("/_authenticated/trilhas")({
     search["assinatura"] === "ok" ? { assinatura: "ok" } : {},
   head: () => ({
     meta: [
-      { title: "Trilhas — Startex" },
-      { name: "description", content: "Suas trilhas de aulas na Startex." },
-      { property: "og:title", content: "Trilhas — Startex" },
+      { title: "Trilhas — Ousados" },
+      { name: "description", content: "Suas trilhas de aulas no Ousados." },
+      { property: "og:title", content: "Trilhas — Ousados" },
       { property: "og:description", content: "Trilhas de aulas gravadas para empreendedores." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -62,7 +62,7 @@ function TrilhasPage() {
         clearReturnFlag();
       } else if (attempts >= 15) {
         toast.info(
-          "Pagamento recebido. Se o acesso não aparecer em instantes, fale com a equipe Startex.",
+          "Pagamento recebido. Se o acesso não aparecer em instantes, fale com a equipe Ousados.",
         );
         clearReturnFlag();
       }

@@ -15,7 +15,7 @@ import { getPaymentAdapter } from "@/lib/payments";
 
 export const Route = createFileRoute("/_authenticated/loja/$slug")({
   head: () => ({
-    meta: [{ title: "Produto — Startex" }, { name: "description", content: "Detalhes do produto na loja Startex." }],
+    meta: [{ title: "Produto — Ousados" }, { name: "description", content: "Detalhes do produto na loja Ousados." }],
   }),
   component: ProdutoPage,
 });

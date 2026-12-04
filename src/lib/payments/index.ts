@@ -69,7 +69,7 @@ export const mercadopagoAdapter: PaymentAdapter = {
   async openCustomerPortal() {
     return {
       unavailable: true,
-      message: "Para alterar ou cancelar sua assinatura, fale com a equipe Startex.",
+      message: "Para alterar ou cancelar sua assinatura, fale com a equipe Ousados.",
     };
   },
 };

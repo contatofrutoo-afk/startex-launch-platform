@@ -15,9 +15,9 @@ import { PRODUCT_FILTERS, effectivePriceCents, productTypeLabel, type Product } 
 export const Route = createFileRoute("/_authenticated/loja")({
   head: () => ({
     meta: [
-      { title: "Loja — Startex" },
+      { title: "Loja — Ousados" },
       { name: "description", content: "Ebooks, planilhas, apresentações e ferramentas online para empreendedores." },
-      { property: "og:title", content: "Loja — Startex" },
+      { property: "og:title", content: "Loja — Ousados" },
       { property: "og:description", content: "Ebooks, planilhas, apresentações e ferramentas online para empreendedores." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

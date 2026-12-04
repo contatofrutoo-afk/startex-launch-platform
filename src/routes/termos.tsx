@@ -6,10 +6,10 @@ import { useSubscriptionPriceCents } from "@/hooks/use-subscription-price";
 export const Route = createFileRoute("/termos")({
   head: () => ({
     meta: [
-      { title: "Termos de Uso — Startex" },
-      { name: "description", content: "Termos de Uso da plataforma de membros Startex." },
-      { property: "og:title", content: "Termos de Uso — Startex" },
-      { property: "og:description", content: "Regras de uso da plataforma de membros Startex." },
+      { title: "Termos de Uso — Ousados" },
+      { name: "description", content: "Termos de Uso da plataforma de membros Ousados." },
+      { property: "og:title", content: "Termos de Uso — Ousados" },
+      { property: "og:description", content: "Regras de uso da plataforma de membros Ousados." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -23,7 +23,7 @@ function TermsPage() {
     <LegalPage title="Termos de Uso" updated="16/11/2026">
       <h2>1. O serviço</h2>
       <p>
-        A Startex é uma plataforma de educação para empreendedores, com aulas gravadas, lives de
+        O Ousados é uma plataforma de educação para empreendedores, com aulas gravadas, lives de
         tira-dúvidas, Hot Seats, aulas especiais e uma loja de materiais digitais. O conteúdo tem
         caráter educativo e não constitui promessa ou garantia de resultado financeiro.
       </p>
@@ -49,7 +49,7 @@ function TermsPage() {
       </p>
       <h2>6. Propriedade intelectual</h2>
       <p>
-        Aulas, materiais e marcas pertencem à Startex ou a seus licenciantes. Não é permitido gravar
+        Aulas, materiais e marcas pertencem ao Ousados ou a seus licenciantes. Não é permitido gravar
         ou compartilhar o conteúdo.
       </p>
       <h2>7. Contato</h2>

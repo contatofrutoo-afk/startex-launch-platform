@@ -15,10 +15,10 @@ export const Route = createFileRoute("/entrar")({
     typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
   head: () => ({
     meta: [
-      { title: "Entrar — Startex" },
-      { name: "description", content: "Acesse sua área de membros Startex." },
-      { property: "og:title", content: "Entrar — Startex" },
-      { property: "og:description", content: "Acesse sua área de membros Startex." },
+      { title: "Entrar — Ousados" },
+      { name: "description", content: "Acesse sua área de membros Ousados." },
+      { property: "og:title", content: "Entrar — Ousados" },
+      { property: "og:description", content: "Acesse sua área de membros Ousados." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

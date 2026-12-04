@@ -17,10 +17,10 @@ export const Route = createFileRoute("/cadastro")({
     typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
   head: () => ({
     meta: [
-      { title: "Criar conta — Startex" },
-      { name: "description", content: "Cadastre-se na Startex e acesse as trilhas de aulas para empreendedores." },
-      { property: "og:title", content: "Criar conta — Startex" },
-      { property: "og:description", content: "Cadastre-se na área de membros Startex." },
+      { title: "Criar conta — Ousados" },
+      { name: "description", content: "Cadastre-se no Ousados e acesse as trilhas de aulas para empreendedores." },
+      { property: "og:title", content: "Criar conta — Ousados" },
+      { property: "og:description", content: "Cadastre-se na área de membros Ousados." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -66,7 +66,7 @@ function CadastroPage() {
       );
       return;
     }
-    toast.success("Conta criada! Boas-vindas à Startex.");
+    toast.success("Conta criada! Boas-vindas ao Ousados.");
     navigate({ href: destination, replace: true });
   }
 

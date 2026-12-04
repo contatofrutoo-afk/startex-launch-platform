@@ -15,15 +15,15 @@ import type { ServiceCard } from "@/lib/marketplace";
 export const Route = createFileRoute("/_authenticated/marketplace")({
   head: () => ({
     meta: [
-      { title: "Marketplace de serviços — Startex" },
+      { title: "Marketplace de serviços — Ousados" },
       {
         name: "description",
-        content: "Encontre serviços e produtos oferecidos pelas membros da Startex.",
+        content: "Encontre serviços e produtos oferecidos pelas membros do Ousados.",
       },
-      { property: "og:title", content: "Marketplace de serviços — Startex" },
+      { property: "og:title", content: "Marketplace de serviços — Ousados" },
       {
         property: "og:description",
-        content: "Conheça os negócios e serviços da comunidade Startex.",
+        content: "Conheça os negócios e serviços da comunidade Ousados.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -60,13 +60,13 @@ function MarketplacePage() {
         <div className="absolute -bottom-20 left-16 size-60 rounded-full bg-[#d4af37]/10" />
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide backdrop-blur">
-            <Sparkles className="size-3.5" /> Marketplace Startex
+            <Sparkles className="size-3.5" /> Marketplace Ousados
           </span>
           <h1 className="mt-4 font-display text-3xl font-bold sm:text-4xl">
             Serviços e produtos da nossa comunidade
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-white/85 sm:text-base">
-            Conheça o que cada membro oferece e faça parcerias com quem já faz parte da Startex.
+            Conheça o que cada membro oferece e faça parcerias com quem já faz parte do Ousados.
             Cards em destaque são patrocinados.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-white/80">

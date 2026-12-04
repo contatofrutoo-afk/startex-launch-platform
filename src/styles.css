@@ -9,7 +9,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Startex design system — dark "streaming" theme.
+ * Ousados design system (colors from the logo: navy #0A1B34, hexagon blue #122E5A, orange #FF8A1F, white) — dark "streaming" theme.
  * Deep navy surfaces (from the logo lettering), orange as the action color
  * (logo arrow), brand blue as the secondary accent (logo bars).
  */
@@ -69,7 +69,7 @@
 .dark {
   --radius: 0.75rem;
 
-  --background: oklch(0.155 0.035 262);
+  --background: oklch(0.195 0.045 260);
   --foreground: oklch(0.97 0.006 250);
   --surface: oklch(0.185 0.038 262);
   --surface-raised: oklch(0.225 0.042 262);
@@ -79,11 +79,11 @@
   --popover: oklch(0.2 0.04 262);
   --popover-foreground: oklch(0.97 0.006 250);
 
-  --primary: oklch(0.73 0.175 52);
+  --primary: oklch(0.75 0.17 55);
   --primary-glow: oklch(0.8 0.16 68);
   --primary-foreground: oklch(0.17 0.04 262);
 
-  --brand-blue: oklch(0.64 0.15 248);
+  --brand-blue: oklch(0.36 0.09 258);
 
   --secondary: oklch(0.255 0.045 262);
   --secondary-foreground: oklch(0.97 0.006 250);
@@ -116,7 +116,7 @@
   --sidebar-ring: oklch(0.73 0.175 52);
 
   --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
-  --gradient-brand: linear-gradient(120deg, var(--brand-blue), var(--primary));
+  --gradient-brand: linear-gradient(120deg, var(--primary), var(--primary-glow));
   --gradient-hero-overlay: linear-gradient(
     90deg,
     var(--background) 0%,

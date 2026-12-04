@@ -43,15 +43,15 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/comunidade")({
   head: () => ({
     meta: [
-      { title: "Comunidade — Startex" },
+      { title: "Comunidade — Ousados" },
       {
         name: "description",
-        content: "Converse, tire dúvidas e faça novas parcerias na comunidade Startex.",
+        content: "Converse, tire dúvidas e faça novas parcerias na comunidade Ousados.",
       },
-      { property: "og:title", content: "Comunidade — Startex" },
+      { property: "og:title", content: "Comunidade — Ousados" },
       {
         property: "og:description",
-        content: "O ponto de encontro de empreendedore(as) da Startex.",
+        content: "O ponto de encontro de empreendedore(as) do Ousados.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -245,7 +245,7 @@ function ComunidadePage() {
         <div className="absolute -bottom-16 left-10 size-56 rounded-full bg-white/10" />
         <div className="relative">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide backdrop-blur">
-            <Heart className="size-3.5 fill-current" /> Comunidade Startex
+            <Heart className="size-3.5 fill-current" /> Comunidade Ousados
           </span>
           <h1 className="mt-4 font-display text-3xl font-bold sm:text-4xl">
             O ponto de encontro de empreendedore(as)

@@ -329,7 +329,7 @@ export function AdminMercadoPago() {
               <Input
                 id="mp-descriptor"
                 value={form.statementDescriptor}
-                placeholder="STARTEX"
+                placeholder="OUSADOS"
                 disabled={disabled}
                 onChange={(event) => update("statementDescriptor", event.target.value)}
               />

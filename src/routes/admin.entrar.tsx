@@ -19,8 +19,8 @@ export const Route = createFileRoute("/admin/entrar")({
     typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
   head: () => ({
     meta: [
-      { title: "Acesso administrativo — Startex" },
-      { name: "description", content: "Área restrita da equipe Startex." },
+      { title: "Acesso administrativo — Ousados" },
+      { name: "description", content: "Área restrita da equipe Ousados." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -156,7 +156,7 @@ function AdminEntrarPage() {
       subtitle={
         isSignup
           ? "Crie a conta de administrador com o e-mail de proprietário."
-          : "Área restrita da equipe Startex. Entre com seu e-mail e senha de administrador."
+          : "Área restrita da equipe Ousados. Entre com seu e-mail e senha de administrador."
       }
       footer={
         <>

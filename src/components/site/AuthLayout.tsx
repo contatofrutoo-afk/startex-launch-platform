@@ -16,7 +16,7 @@ export function AuthLayout({
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background px-4 py-12">
       <div className="pointer-events-none absolute -top-40 left-1/2 -z-0 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-gradient-brand opacity-15 blur-3xl" />
-      <Link to="/" className="relative mb-8" aria-label="Startex — início">
+      <Link to="/" className="relative mb-8" aria-label="Ousados — início">
         <Logo variant="stacked" className="w-36" />
       </Link>
       <div className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-card sm:p-8">
